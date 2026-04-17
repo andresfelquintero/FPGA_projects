@@ -1,0 +1,5168 @@
+// Copyright (C) 2025  Altera Corporation. All rights reserved.
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and any partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, the Altera Quartus Prime License Agreement,
+// the Altera IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Altera and sold by Altera or its authorized distributors.  Please
+// refer to the Altera Software License Subscription Agreements 
+// on the Quartus Prime software download page.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus Prime"
+// VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
+
+// DATE "04/13/2026 14:49:01"
+
+// 
+// Device: Altera EP4CE22F17C6 Package FBGA256
+// 
+
+// 
+// This Verilog file should be used for Questa Altera FPGA (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module si5351_config (
+	clk_50mhz,
+	rst_n,
+	i2c_scl,
+	i2c_sda,
+	config_done,
+	led_scl,
+	led_sda);
+input 	clk_50mhz;
+input 	rst_n;
+output 	i2c_scl;
+inout 	i2c_sda;
+output 	config_done;
+output 	led_scl;
+output 	led_sda;
+
+// Design Ports Information
+// i2c_scl	=>  Location: PIN_B4,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 8mA
+// config_done	=>  Location: PIN_A15,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 8mA
+// led_scl	=>  Location: PIN_A13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 8mA
+// led_sda	=>  Location: PIN_B13,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 8mA
+// i2c_sda	=>  Location: PIN_B5,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: 8mA
+// clk_50mhz	=>  Location: PIN_R8,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+// rst_n	=>  Location: PIN_J15,	 I/O Standard: 3.3-V LVTTL,	 Current Strength: Default
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \i2c_sda~output_o ;
+wire \i2c_scl~output_o ;
+wire \config_done~output_o ;
+wire \led_scl~output_o ;
+wire \led_sda~output_o ;
+wire \clk_50mhz~input_o ;
+wire \clk_50mhz~inputclkctrl_outclk ;
+wire \i2c_master|step[0]~8_combout ;
+wire \delay_timer[0]~26_combout ;
+wire \rst_n~input_o ;
+wire \delay_timer[6]~39 ;
+wire \delay_timer[7]~40_combout ;
+wire \rom_index[1]~4_combout ;
+wire \LessThan2~0_combout ;
+wire \Selector28~0_combout ;
+wire \rom_index[0]~13_combout ;
+wire \rom_index[1]~5 ;
+wire \rom_index[2]~6_combout ;
+wire \rom_index[2]~7 ;
+wire \rom_index[3]~8_combout ;
+wire \rom_index[3]~9 ;
+wire \rom_index[4]~10_combout ;
+wire \rom_index[4]~12_combout ;
+wire \Selector26~0_combout ;
+wire \LessThan0~0_combout ;
+wire \LessThan0~1_combout ;
+wire \LessThan0~2_combout ;
+wire \LessThan0~3_combout ;
+wire \LessThan0~4_combout ;
+wire \LessThan0~5_combout ;
+wire \LessThan0~6_combout ;
+wire \state.STATE_INIT~2_combout ;
+wire \state.STATE_INIT~q ;
+wire \Selector28~3_combout ;
+wire \Selector26~1_combout ;
+wire \state.STATE_WAIT~q ;
+wire \delay_timer[20]~63_combout ;
+wire \delay_timer[7]~41 ;
+wire \delay_timer[8]~42_combout ;
+wire \delay_timer[8]~43 ;
+wire \delay_timer[9]~44_combout ;
+wire \delay_timer[9]~45 ;
+wire \delay_timer[10]~46_combout ;
+wire \delay_timer[10]~47 ;
+wire \delay_timer[11]~48_combout ;
+wire \delay_timer[11]~49 ;
+wire \delay_timer[12]~50_combout ;
+wire \delay_timer[12]~51 ;
+wire \delay_timer[13]~52_combout ;
+wire \delay_timer[13]~53 ;
+wire \delay_timer[14]~54_combout ;
+wire \delay_timer[14]~55 ;
+wire \delay_timer[15]~56_combout ;
+wire \delay_timer[15]~57 ;
+wire \delay_timer[16]~58_combout ;
+wire \delay_timer[16]~59 ;
+wire \delay_timer[17]~60_combout ;
+wire \delay_timer[17]~61 ;
+wire \delay_timer[18]~64_combout ;
+wire \delay_timer[18]~65 ;
+wire \delay_timer[19]~66_combout ;
+wire \delay_timer[19]~67 ;
+wire \delay_timer[20]~68_combout ;
+wire \delay_timer[20]~69 ;
+wire \delay_timer[21]~70_combout ;
+wire \delay_timer[21]~71 ;
+wire \delay_timer[22]~72_combout ;
+wire \delay_timer[22]~73 ;
+wire \delay_timer[23]~74_combout ;
+wire \delay_timer[23]~75 ;
+wire \delay_timer[24]~76_combout ;
+wire \delay_timer[20]~62_combout ;
+wire \delay_timer[0]~27 ;
+wire \delay_timer[1]~28_combout ;
+wire \delay_timer[1]~29 ;
+wire \delay_timer[2]~30_combout ;
+wire \delay_timer[2]~31 ;
+wire \delay_timer[3]~32_combout ;
+wire \delay_timer[3]~33 ;
+wire \delay_timer[4]~34_combout ;
+wire \delay_timer[4]~35 ;
+wire \delay_timer[5]~36_combout ;
+wire \delay_timer[5]~37 ;
+wire \delay_timer[6]~38_combout ;
+wire \LessThan1~0_combout ;
+wire \LessThan1~1_combout ;
+wire \LessThan1~4_combout ;
+wire \LessThan1~5_combout ;
+wire \LessThan1~2_combout ;
+wire \LessThan1~3_combout ;
+wire \delay_timer[20]~25_combout ;
+wire \Selector28~2_combout ;
+wire \Selector27~2_combout ;
+wire \state.STATE_LOAD~q ;
+wire \Selector28~1_combout ;
+wire \Selector28~4_combout ;
+wire \state.STATE_SEND~q ;
+wire \i2c_start~0_combout ;
+wire \i2c_start~q ;
+wire \i2c_master|always0~3_combout ;
+wire \i2c_master|step[2]~21_combout ;
+wire \i2c_master|timer[0]~9_combout ;
+wire \i2c_master|timer[1]~12 ;
+wire \i2c_master|timer[2]~13_combout ;
+wire \i2c_master|timer[8]~20_combout ;
+wire \i2c_master|timer[2]~14 ;
+wire \i2c_master|timer[3]~15_combout ;
+wire \i2c_master|timer[3]~16 ;
+wire \i2c_master|timer[4]~17_combout ;
+wire \i2c_master|timer[4]~18 ;
+wire \i2c_master|timer[5]~21_combout ;
+wire \i2c_master|timer[5]~22 ;
+wire \i2c_master|timer[6]~23_combout ;
+wire \i2c_master|timer[6]~24 ;
+wire \i2c_master|timer[7]~25_combout ;
+wire \i2c_master|timer[7]~26 ;
+wire \i2c_master|timer[8]~27_combout ;
+wire \i2c_master|LessThan0~0_combout ;
+wire \i2c_master|timer[8]~19_combout ;
+wire \i2c_master|timer[0]~10 ;
+wire \i2c_master|timer[1]~11_combout ;
+wire \i2c_master|LessThan0~1_combout ;
+wire \i2c_master|LessThan0~2_combout ;
+wire \i2c_master|step[2]~10_combout ;
+wire \i2c_master|step[0]~9 ;
+wire \i2c_master|step[1]~11_combout ;
+wire \~GND~combout ;
+wire \i2c_master|step[1]~12 ;
+wire \i2c_master|step[2]~13_combout ;
+wire \i2c_master|step[2]~14 ;
+wire \i2c_master|step[3]~15_combout ;
+wire \i2c_master|step[3]~16 ;
+wire \i2c_master|step[4]~17_combout ;
+wire \i2c_master|step[4]~18 ;
+wire \i2c_master|step[5]~19_combout ;
+wire \i2c_master|Equal3~1_combout ;
+wire \i2c_master|Equal3~2_combout ;
+wire \i2c_master|always0~0_combout ;
+wire \i2c_master|sda_out~0_combout ;
+wire \i2c_master|busy~2_combout ;
+wire \i2c_master|busy~q ;
+wire \Decoder1~0_combout ;
+wire \Decoder1~1_combout ;
+wire \reg_addr[7]~0_combout ;
+wire \WideOr0~0_combout ;
+wire \WideOr0~1_combout ;
+wire \WideOr1~0_combout ;
+wire \WideOr1~1_combout ;
+wire \WideOr3~0_combout ;
+wire \WideOr7~0_combout ;
+wire \WideOr7~1_combout ;
+wire \WideOr9~0_combout ;
+wire \WideOr9~1_combout ;
+wire \WideOr11~0_combout ;
+wire \WideOr11~1_combout ;
+wire \i2c_master|Equal5~0_combout ;
+wire \i2c_master|Equal6~0_combout ;
+wire \i2c_master|Equal5~1_combout ;
+wire \i2c_master|shift_reg~0_combout ;
+wire \i2c_master|Equal0~0_combout ;
+wire \i2c_master|always0~1_combout ;
+wire \i2c_master|always0~2_combout ;
+wire \i2c_master|Equal0~1_combout ;
+wire \i2c_master|shift_reg~1_combout ;
+wire \i2c_master|shift_reg~29_combout ;
+wire \i2c_master|shift_reg~28_combout ;
+wire \i2c_master|shift_reg[26]~3_combout ;
+wire \WideOr10~0_combout ;
+wire \WideOr10~1_combout ;
+wire \i2c_master|shift_reg~27_combout ;
+wire \reg_data~2_combout ;
+wire \i2c_master|shift_reg~26_combout ;
+wire \i2c_master|shift_reg~25_combout ;
+wire \reg_data~0_combout ;
+wire \reg_data~1_combout ;
+wire \i2c_master|shift_reg~24_combout ;
+wire \WideOr8~0_combout ;
+wire \WideOr8~1_combout ;
+wire \i2c_master|shift_reg~23_combout ;
+wire \i2c_master|shift_reg~22_combout ;
+wire \WideOr6~0_combout ;
+wire \WideOr6~1_combout ;
+wire \i2c_master|shift_reg~21_combout ;
+wire \i2c_master|shift_reg~20_combout ;
+wire \WideOr5~0_combout ;
+wire \WideOr5~1_combout ;
+wire \i2c_master|shift_reg~19_combout ;
+wire \WideOr4~0_combout ;
+wire \WideOr4~1_combout ;
+wire \i2c_master|shift_reg~18_combout ;
+wire \i2c_master|shift_reg~17_combout ;
+wire \WideOr2~0_combout ;
+wire \i2c_master|shift_reg~16_combout ;
+wire \i2c_master|shift_reg~15_combout ;
+wire \i2c_master|shift_reg~14_combout ;
+wire \i2c_master|shift_reg~13_combout ;
+wire \i2c_master|shift_reg~12_combout ;
+wire \i2c_master|shift_reg~11_combout ;
+wire \i2c_master|shift_reg~10_combout ;
+wire \i2c_master|shift_reg~9_combout ;
+wire \i2c_master|shift_reg~8_combout ;
+wire \i2c_master|shift_reg~7_combout ;
+wire \i2c_master|shift_reg~6_combout ;
+wire \i2c_master|shift_reg~5_combout ;
+wire \i2c_master|shift_reg~4_combout ;
+wire \i2c_master|shift_reg~2_combout ;
+wire \i2c_master|sda_out~1_combout ;
+wire \i2c_master|sda_out~2_combout ;
+wire \i2c_master|sda_out~3_combout ;
+wire \i2c_master|sda_out~4_combout ;
+wire \i2c_master|sda_out~5_combout ;
+wire \i2c_master|sda_out~q ;
+wire \i2c_master|scl~0_combout ;
+wire \i2c_master|Equal3~0_combout ;
+wire \i2c_master|scl~1_combout ;
+wire \i2c_master|Equal2~0_combout ;
+wire \i2c_master|scl~3_combout ;
+wire \i2c_master|scl~2_combout ;
+wire \i2c_master|scl~4_combout ;
+wire \i2c_master|scl~q ;
+wire \state.STATE_DONE~0_combout ;
+wire \state.STATE_DONE~q ;
+wire \config_done~0_combout ;
+wire \config_done~reg0_q ;
+wire \i2c_sda~input_o ;
+wire [7:0] reg_data;
+wire [5:0] \i2c_master|step ;
+wire [4:0] rom_index;
+wire [8:0] \i2c_master|timer ;
+wire [24:0] delay_timer;
+wire [7:0] reg_addr;
+wire [26:0] \i2c_master|shift_reg ;
+
+
+hard_block auto_generated_inst(
+	.devpor(devpor),
+	.devclrn(devclrn),
+	.devoe(devoe));
+
+// Location: IOOBUF_X11_Y34_N2
+cycloneive_io_obuf \i2c_sda~output (
+	.i(!\i2c_master|sda_out~q ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\i2c_sda~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \i2c_sda~output .bus_hold = "false";
+defparam \i2c_sda~output .open_drain_output = "true";
+// synopsys translate_on
+
+// Location: IOOBUF_X7_Y34_N2
+cycloneive_io_obuf \i2c_scl~output (
+	.i(!\i2c_master|scl~q ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\i2c_scl~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \i2c_scl~output .bus_hold = "false";
+defparam \i2c_scl~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X38_Y34_N16
+cycloneive_io_obuf \config_done~output (
+	.i(\config_done~reg0_q ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\config_done~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \config_done~output .bus_hold = "false";
+defparam \config_done~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X49_Y34_N2
+cycloneive_io_obuf \led_scl~output (
+	.i(!\i2c_master|scl~q ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\led_scl~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \led_scl~output .bus_hold = "false";
+defparam \led_scl~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X49_Y34_N9
+cycloneive_io_obuf \led_sda~output (
+	.i(\i2c_sda~input_o ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\led_sda~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \led_sda~output .bus_hold = "false";
+defparam \led_sda~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOIBUF_X27_Y0_N22
+cycloneive_io_ibuf \clk_50mhz~input (
+	.i(clk_50mhz),
+	.ibar(gnd),
+	.o(\clk_50mhz~input_o ));
+// synopsys translate_off
+defparam \clk_50mhz~input .bus_hold = "false";
+defparam \clk_50mhz~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: CLKCTRL_G18
+cycloneive_clkctrl \clk_50mhz~inputclkctrl (
+	.ena(vcc),
+	.inclk({vcc,vcc,vcc,\clk_50mhz~input_o }),
+	.clkselect(2'b00),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.outclk(\clk_50mhz~inputclkctrl_outclk ));
+// synopsys translate_off
+defparam \clk_50mhz~inputclkctrl .clock_type = "global clock";
+defparam \clk_50mhz~inputclkctrl .ena_register_mode = "none";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N0
+cycloneive_lcell_comb \i2c_master|step[0]~8 (
+// Equation(s):
+// \i2c_master|step[0]~8_combout  = \i2c_master|step [0] $ (VCC)
+// \i2c_master|step[0]~9  = CARRY(\i2c_master|step [0])
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [0]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\i2c_master|step[0]~8_combout ),
+	.cout(\i2c_master|step[0]~9 ));
+// synopsys translate_off
+defparam \i2c_master|step[0]~8 .lut_mask = 16'h33CC;
+defparam \i2c_master|step[0]~8 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N8
+cycloneive_lcell_comb \delay_timer[0]~26 (
+// Equation(s):
+// \delay_timer[0]~26_combout  = delay_timer[0] $ (VCC)
+// \delay_timer[0]~27  = CARRY(delay_timer[0])
+
+	.dataa(gnd),
+	.datab(delay_timer[0]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\delay_timer[0]~26_combout ),
+	.cout(\delay_timer[0]~27 ));
+// synopsys translate_off
+defparam \delay_timer[0]~26 .lut_mask = 16'h33CC;
+defparam \delay_timer[0]~26 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X53_Y14_N1
+cycloneive_io_ibuf \rst_n~input (
+	.i(rst_n),
+	.ibar(gnd),
+	.o(\rst_n~input_o ));
+// synopsys translate_off
+defparam \rst_n~input .bus_hold = "false";
+defparam \rst_n~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N20
+cycloneive_lcell_comb \delay_timer[6]~38 (
+// Equation(s):
+// \delay_timer[6]~38_combout  = (delay_timer[6] & (\delay_timer[5]~37  $ (GND))) # (!delay_timer[6] & (!\delay_timer[5]~37  & VCC))
+// \delay_timer[6]~39  = CARRY((delay_timer[6] & !\delay_timer[5]~37 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[6]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[5]~37 ),
+	.combout(\delay_timer[6]~38_combout ),
+	.cout(\delay_timer[6]~39 ));
+// synopsys translate_off
+defparam \delay_timer[6]~38 .lut_mask = 16'hC30C;
+defparam \delay_timer[6]~38 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N22
+cycloneive_lcell_comb \delay_timer[7]~40 (
+// Equation(s):
+// \delay_timer[7]~40_combout  = (delay_timer[7] & (!\delay_timer[6]~39 )) # (!delay_timer[7] & ((\delay_timer[6]~39 ) # (GND)))
+// \delay_timer[7]~41  = CARRY((!\delay_timer[6]~39 ) # (!delay_timer[7]))
+
+	.dataa(delay_timer[7]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[6]~39 ),
+	.combout(\delay_timer[7]~40_combout ),
+	.cout(\delay_timer[7]~41 ));
+// synopsys translate_off
+defparam \delay_timer[7]~40 .lut_mask = 16'h5A5F;
+defparam \delay_timer[7]~40 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N8
+cycloneive_lcell_comb \rom_index[1]~4 (
+// Equation(s):
+// \rom_index[1]~4_combout  = (rom_index[0] & (rom_index[1] $ (VCC))) # (!rom_index[0] & (rom_index[1] & VCC))
+// \rom_index[1]~5  = CARRY((rom_index[0] & rom_index[1]))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[1]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\rom_index[1]~4_combout ),
+	.cout(\rom_index[1]~5 ));
+// synopsys translate_off
+defparam \rom_index[1]~4 .lut_mask = 16'h6688;
+defparam \rom_index[1]~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N9
+dffeas \rom_index[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\rom_index[1]~4_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\rom_index[4]~12_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(rom_index[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \rom_index[1] .is_wysiwyg = "true";
+defparam \rom_index[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N24
+cycloneive_lcell_comb \LessThan2~0 (
+// Equation(s):
+// \LessThan2~0_combout  = (!rom_index[3] & (((!rom_index[0] & !rom_index[1])) # (!rom_index[2])))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[0]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\LessThan2~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan2~0 .lut_mask = 16'h0155;
+defparam \LessThan2~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y21_N16
+cycloneive_lcell_comb \Selector28~0 (
+// Equation(s):
+// \Selector28~0_combout  = (\state.STATE_SEND~q  & \i2c_master|busy~q )
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\Selector28~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector28~0 .lut_mask = 16'hAA00;
+defparam \Selector28~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N0
+cycloneive_lcell_comb \rom_index[0]~13 (
+// Equation(s):
+// \rom_index[0]~13_combout  = rom_index[0] $ (((\Selector28~0_combout  & ((\LessThan2~0_combout ) # (!rom_index[4])))))
+
+	.dataa(\LessThan2~0_combout ),
+	.datab(\Selector28~0_combout ),
+	.datac(rom_index[0]),
+	.datad(rom_index[4]),
+	.cin(gnd),
+	.combout(\rom_index[0]~13_combout ),
+	.cout());
+// synopsys translate_off
+defparam \rom_index[0]~13 .lut_mask = 16'h783C;
+defparam \rom_index[0]~13 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N1
+dffeas \rom_index[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\rom_index[0]~13_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(rom_index[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \rom_index[0] .is_wysiwyg = "true";
+defparam \rom_index[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N10
+cycloneive_lcell_comb \rom_index[2]~6 (
+// Equation(s):
+// \rom_index[2]~6_combout  = (rom_index[2] & (!\rom_index[1]~5 )) # (!rom_index[2] & ((\rom_index[1]~5 ) # (GND)))
+// \rom_index[2]~7  = CARRY((!\rom_index[1]~5 ) # (!rom_index[2]))
+
+	.dataa(rom_index[2]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\rom_index[1]~5 ),
+	.combout(\rom_index[2]~6_combout ),
+	.cout(\rom_index[2]~7 ));
+// synopsys translate_off
+defparam \rom_index[2]~6 .lut_mask = 16'h5A5F;
+defparam \rom_index[2]~6 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N11
+dffeas \rom_index[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\rom_index[2]~6_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\rom_index[4]~12_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(rom_index[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \rom_index[2] .is_wysiwyg = "true";
+defparam \rom_index[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N12
+cycloneive_lcell_comb \rom_index[3]~8 (
+// Equation(s):
+// \rom_index[3]~8_combout  = (rom_index[3] & (\rom_index[2]~7  $ (GND))) # (!rom_index[3] & (!\rom_index[2]~7  & VCC))
+// \rom_index[3]~9  = CARRY((rom_index[3] & !\rom_index[2]~7 ))
+
+	.dataa(rom_index[3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\rom_index[2]~7 ),
+	.combout(\rom_index[3]~8_combout ),
+	.cout(\rom_index[3]~9 ));
+// synopsys translate_off
+defparam \rom_index[3]~8 .lut_mask = 16'hA50A;
+defparam \rom_index[3]~8 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N13
+dffeas \rom_index[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\rom_index[3]~8_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\rom_index[4]~12_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(rom_index[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \rom_index[3] .is_wysiwyg = "true";
+defparam \rom_index[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N14
+cycloneive_lcell_comb \rom_index[4]~10 (
+// Equation(s):
+// \rom_index[4]~10_combout  = rom_index[4] $ (\rom_index[3]~9 )
+
+	.dataa(gnd),
+	.datab(rom_index[4]),
+	.datac(gnd),
+	.datad(gnd),
+	.cin(\rom_index[3]~9 ),
+	.combout(\rom_index[4]~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \rom_index[4]~10 .lut_mask = 16'h3C3C;
+defparam \rom_index[4]~10 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N15
+dffeas \rom_index[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\rom_index[4]~10_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\rom_index[4]~12_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(rom_index[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \rom_index[4] .is_wysiwyg = "true";
+defparam \rom_index[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N10
+cycloneive_lcell_comb \rom_index[4]~12 (
+// Equation(s):
+// \rom_index[4]~12_combout  = (\state.STATE_SEND~q  & (\i2c_master|busy~q  & ((\LessThan2~0_combout ) # (!rom_index[4]))))
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(rom_index[4]),
+	.datac(\LessThan2~0_combout ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\rom_index[4]~12_combout ),
+	.cout());
+// synopsys translate_off
+defparam \rom_index[4]~12 .lut_mask = 16'hA200;
+defparam \rom_index[4]~12 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N4
+cycloneive_lcell_comb \Selector26~0 (
+// Equation(s):
+// \Selector26~0_combout  = (!\state.STATE_LOAD~q  & (\Selector28~2_combout  & ((!\i2c_master|busy~q ) # (!\state.STATE_SEND~q ))))
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(\state.STATE_LOAD~q ),
+	.datac(\Selector28~2_combout ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\Selector26~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector26~0 .lut_mask = 16'h1030;
+defparam \Selector26~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N6
+cycloneive_lcell_comb \LessThan0~0 (
+// Equation(s):
+// \LessThan0~0_combout  = (!delay_timer[19] & (!delay_timer[20] & (!delay_timer[21] & !delay_timer[22])))
+
+	.dataa(delay_timer[19]),
+	.datab(delay_timer[20]),
+	.datac(delay_timer[21]),
+	.datad(delay_timer[22]),
+	.cin(gnd),
+	.combout(\LessThan0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~0 .lut_mask = 16'h0001;
+defparam \LessThan0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N0
+cycloneive_lcell_comb \LessThan0~1 (
+// Equation(s):
+// \LessThan0~1_combout  = (((!delay_timer[13] & !delay_timer[14])) # (!delay_timer[16])) # (!delay_timer[15])
+
+	.dataa(delay_timer[13]),
+	.datab(delay_timer[15]),
+	.datac(delay_timer[14]),
+	.datad(delay_timer[16]),
+	.cin(gnd),
+	.combout(\LessThan0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~1 .lut_mask = 16'h37FF;
+defparam \LessThan0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y21_N10
+cycloneive_lcell_comb \LessThan0~2 (
+// Equation(s):
+// \LessThan0~2_combout  = (!delay_timer[5] & (!delay_timer[6] & !delay_timer[7]))
+
+	.dataa(delay_timer[5]),
+	.datab(delay_timer[6]),
+	.datac(delay_timer[7]),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\LessThan0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~2 .lut_mask = 16'h0101;
+defparam \LessThan0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N0
+cycloneive_lcell_comb \LessThan0~3 (
+// Equation(s):
+// \LessThan0~3_combout  = (!delay_timer[11] & (!delay_timer[12] & (!delay_timer[9] & !delay_timer[10])))
+
+	.dataa(delay_timer[11]),
+	.datab(delay_timer[12]),
+	.datac(delay_timer[9]),
+	.datad(delay_timer[10]),
+	.cin(gnd),
+	.combout(\LessThan0~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~3 .lut_mask = 16'h0001;
+defparam \LessThan0~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y21_N4
+cycloneive_lcell_comb \LessThan0~4 (
+// Equation(s):
+// \LessThan0~4_combout  = (!delay_timer[14] & (\LessThan0~3_combout  & ((\LessThan0~2_combout ) # (!delay_timer[8]))))
+
+	.dataa(\LessThan0~2_combout ),
+	.datab(delay_timer[14]),
+	.datac(delay_timer[8]),
+	.datad(\LessThan0~3_combout ),
+	.cin(gnd),
+	.combout(\LessThan0~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~4 .lut_mask = 16'h2300;
+defparam \LessThan0~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N26
+cycloneive_lcell_comb \LessThan0~5 (
+// Equation(s):
+// \LessThan0~5_combout  = (delay_timer[17] & (!\LessThan0~1_combout  & (!\LessThan0~4_combout  & delay_timer[18])))
+
+	.dataa(delay_timer[17]),
+	.datab(\LessThan0~1_combout ),
+	.datac(\LessThan0~4_combout ),
+	.datad(delay_timer[18]),
+	.cin(gnd),
+	.combout(\LessThan0~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~5 .lut_mask = 16'h0200;
+defparam \LessThan0~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N20
+cycloneive_lcell_comb \LessThan0~6 (
+// Equation(s):
+// \LessThan0~6_combout  = (\LessThan0~0_combout  & (!delay_timer[24] & (!\LessThan0~5_combout  & !delay_timer[23])))
+
+	.dataa(\LessThan0~0_combout ),
+	.datab(delay_timer[24]),
+	.datac(\LessThan0~5_combout ),
+	.datad(delay_timer[23]),
+	.cin(gnd),
+	.combout(\LessThan0~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan0~6 .lut_mask = 16'h0002;
+defparam \LessThan0~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N22
+cycloneive_lcell_comb \state.STATE_INIT~2 (
+// Equation(s):
+// \state.STATE_INIT~2_combout  = ((\state.STATE_INIT~q ) # (!\Selector26~0_combout )) # (!\LessThan0~6_combout )
+
+	.dataa(\LessThan0~6_combout ),
+	.datab(\Selector26~0_combout ),
+	.datac(\state.STATE_INIT~q ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\state.STATE_INIT~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \state.STATE_INIT~2 .lut_mask = 16'hF7F7;
+defparam \state.STATE_INIT~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N23
+dffeas \state.STATE_INIT (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\state.STATE_INIT~2_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\state.STATE_INIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \state.STATE_INIT .is_wysiwyg = "true";
+defparam \state.STATE_INIT .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N16
+cycloneive_lcell_comb \Selector28~3 (
+// Equation(s):
+// \Selector28~3_combout  = (!\state.STATE_INIT~q  & !\LessThan0~6_combout )
+
+	.dataa(\state.STATE_INIT~q ),
+	.datab(gnd),
+	.datac(\LessThan0~6_combout ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\Selector28~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector28~3 .lut_mask = 16'h0505;
+defparam \Selector28~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N8
+cycloneive_lcell_comb \Selector26~1 (
+// Equation(s):
+// \Selector26~1_combout  = (\rom_index[4]~12_combout ) # ((\Selector26~0_combout  & ((\state.STATE_WAIT~q ) # (\Selector28~3_combout ))))
+
+	.dataa(\rom_index[4]~12_combout ),
+	.datab(\Selector26~0_combout ),
+	.datac(\state.STATE_WAIT~q ),
+	.datad(\Selector28~3_combout ),
+	.cin(gnd),
+	.combout(\Selector26~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector26~1 .lut_mask = 16'hEEEA;
+defparam \Selector26~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N9
+dffeas \state.STATE_WAIT (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\Selector26~1_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\state.STATE_WAIT~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \state.STATE_WAIT .is_wysiwyg = "true";
+defparam \state.STATE_WAIT .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N20
+cycloneive_lcell_comb \delay_timer[20]~63 (
+// Equation(s):
+// \delay_timer[20]~63_combout  = (\state.STATE_WAIT~q  & ((!\i2c_master|busy~q ))) # (!\state.STATE_WAIT~q  & (!\state.STATE_INIT~q ))
+
+	.dataa(gnd),
+	.datab(\state.STATE_WAIT~q ),
+	.datac(\state.STATE_INIT~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\delay_timer[20]~63_combout ),
+	.cout());
+// synopsys translate_off
+defparam \delay_timer[20]~63 .lut_mask = 16'h03CF;
+defparam \delay_timer[20]~63 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N23
+dffeas \delay_timer[7] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[7]~40_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[7] .is_wysiwyg = "true";
+defparam \delay_timer[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N24
+cycloneive_lcell_comb \delay_timer[8]~42 (
+// Equation(s):
+// \delay_timer[8]~42_combout  = (delay_timer[8] & (\delay_timer[7]~41  $ (GND))) # (!delay_timer[8] & (!\delay_timer[7]~41  & VCC))
+// \delay_timer[8]~43  = CARRY((delay_timer[8] & !\delay_timer[7]~41 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[8]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[7]~41 ),
+	.combout(\delay_timer[8]~42_combout ),
+	.cout(\delay_timer[8]~43 ));
+// synopsys translate_off
+defparam \delay_timer[8]~42 .lut_mask = 16'hC30C;
+defparam \delay_timer[8]~42 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N25
+dffeas \delay_timer[8] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[8]~42_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[8]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[8] .is_wysiwyg = "true";
+defparam \delay_timer[8] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N26
+cycloneive_lcell_comb \delay_timer[9]~44 (
+// Equation(s):
+// \delay_timer[9]~44_combout  = (delay_timer[9] & (!\delay_timer[8]~43 )) # (!delay_timer[9] & ((\delay_timer[8]~43 ) # (GND)))
+// \delay_timer[9]~45  = CARRY((!\delay_timer[8]~43 ) # (!delay_timer[9]))
+
+	.dataa(delay_timer[9]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[8]~43 ),
+	.combout(\delay_timer[9]~44_combout ),
+	.cout(\delay_timer[9]~45 ));
+// synopsys translate_off
+defparam \delay_timer[9]~44 .lut_mask = 16'h5A5F;
+defparam \delay_timer[9]~44 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N27
+dffeas \delay_timer[9] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[9]~44_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[9]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[9] .is_wysiwyg = "true";
+defparam \delay_timer[9] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N28
+cycloneive_lcell_comb \delay_timer[10]~46 (
+// Equation(s):
+// \delay_timer[10]~46_combout  = (delay_timer[10] & (\delay_timer[9]~45  $ (GND))) # (!delay_timer[10] & (!\delay_timer[9]~45  & VCC))
+// \delay_timer[10]~47  = CARRY((delay_timer[10] & !\delay_timer[9]~45 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[10]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[9]~45 ),
+	.combout(\delay_timer[10]~46_combout ),
+	.cout(\delay_timer[10]~47 ));
+// synopsys translate_off
+defparam \delay_timer[10]~46 .lut_mask = 16'hC30C;
+defparam \delay_timer[10]~46 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N29
+dffeas \delay_timer[10] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[10]~46_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[10]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[10] .is_wysiwyg = "true";
+defparam \delay_timer[10] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N30
+cycloneive_lcell_comb \delay_timer[11]~48 (
+// Equation(s):
+// \delay_timer[11]~48_combout  = (delay_timer[11] & (!\delay_timer[10]~47 )) # (!delay_timer[11] & ((\delay_timer[10]~47 ) # (GND)))
+// \delay_timer[11]~49  = CARRY((!\delay_timer[10]~47 ) # (!delay_timer[11]))
+
+	.dataa(delay_timer[11]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[10]~47 ),
+	.combout(\delay_timer[11]~48_combout ),
+	.cout(\delay_timer[11]~49 ));
+// synopsys translate_off
+defparam \delay_timer[11]~48 .lut_mask = 16'h5A5F;
+defparam \delay_timer[11]~48 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N31
+dffeas \delay_timer[11] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[11]~48_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[11]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[11] .is_wysiwyg = "true";
+defparam \delay_timer[11] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N0
+cycloneive_lcell_comb \delay_timer[12]~50 (
+// Equation(s):
+// \delay_timer[12]~50_combout  = (delay_timer[12] & (\delay_timer[11]~49  $ (GND))) # (!delay_timer[12] & (!\delay_timer[11]~49  & VCC))
+// \delay_timer[12]~51  = CARRY((delay_timer[12] & !\delay_timer[11]~49 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[12]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[11]~49 ),
+	.combout(\delay_timer[12]~50_combout ),
+	.cout(\delay_timer[12]~51 ));
+// synopsys translate_off
+defparam \delay_timer[12]~50 .lut_mask = 16'hC30C;
+defparam \delay_timer[12]~50 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N1
+dffeas \delay_timer[12] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[12]~50_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[12]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[12] .is_wysiwyg = "true";
+defparam \delay_timer[12] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N2
+cycloneive_lcell_comb \delay_timer[13]~52 (
+// Equation(s):
+// \delay_timer[13]~52_combout  = (delay_timer[13] & (!\delay_timer[12]~51 )) # (!delay_timer[13] & ((\delay_timer[12]~51 ) # (GND)))
+// \delay_timer[13]~53  = CARRY((!\delay_timer[12]~51 ) # (!delay_timer[13]))
+
+	.dataa(gnd),
+	.datab(delay_timer[13]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[12]~51 ),
+	.combout(\delay_timer[13]~52_combout ),
+	.cout(\delay_timer[13]~53 ));
+// synopsys translate_off
+defparam \delay_timer[13]~52 .lut_mask = 16'h3C3F;
+defparam \delay_timer[13]~52 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N3
+dffeas \delay_timer[13] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[13]~52_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[13]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[13] .is_wysiwyg = "true";
+defparam \delay_timer[13] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N4
+cycloneive_lcell_comb \delay_timer[14]~54 (
+// Equation(s):
+// \delay_timer[14]~54_combout  = (delay_timer[14] & (\delay_timer[13]~53  $ (GND))) # (!delay_timer[14] & (!\delay_timer[13]~53  & VCC))
+// \delay_timer[14]~55  = CARRY((delay_timer[14] & !\delay_timer[13]~53 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[14]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[13]~53 ),
+	.combout(\delay_timer[14]~54_combout ),
+	.cout(\delay_timer[14]~55 ));
+// synopsys translate_off
+defparam \delay_timer[14]~54 .lut_mask = 16'hC30C;
+defparam \delay_timer[14]~54 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N5
+dffeas \delay_timer[14] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[14]~54_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[14]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[14] .is_wysiwyg = "true";
+defparam \delay_timer[14] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N6
+cycloneive_lcell_comb \delay_timer[15]~56 (
+// Equation(s):
+// \delay_timer[15]~56_combout  = (delay_timer[15] & (!\delay_timer[14]~55 )) # (!delay_timer[15] & ((\delay_timer[14]~55 ) # (GND)))
+// \delay_timer[15]~57  = CARRY((!\delay_timer[14]~55 ) # (!delay_timer[15]))
+
+	.dataa(delay_timer[15]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[14]~55 ),
+	.combout(\delay_timer[15]~56_combout ),
+	.cout(\delay_timer[15]~57 ));
+// synopsys translate_off
+defparam \delay_timer[15]~56 .lut_mask = 16'h5A5F;
+defparam \delay_timer[15]~56 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N7
+dffeas \delay_timer[15] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[15]~56_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[15]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[15] .is_wysiwyg = "true";
+defparam \delay_timer[15] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N8
+cycloneive_lcell_comb \delay_timer[16]~58 (
+// Equation(s):
+// \delay_timer[16]~58_combout  = (delay_timer[16] & (\delay_timer[15]~57  $ (GND))) # (!delay_timer[16] & (!\delay_timer[15]~57  & VCC))
+// \delay_timer[16]~59  = CARRY((delay_timer[16] & !\delay_timer[15]~57 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[16]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[15]~57 ),
+	.combout(\delay_timer[16]~58_combout ),
+	.cout(\delay_timer[16]~59 ));
+// synopsys translate_off
+defparam \delay_timer[16]~58 .lut_mask = 16'hC30C;
+defparam \delay_timer[16]~58 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N9
+dffeas \delay_timer[16] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[16]~58_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[16]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[16] .is_wysiwyg = "true";
+defparam \delay_timer[16] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N10
+cycloneive_lcell_comb \delay_timer[17]~60 (
+// Equation(s):
+// \delay_timer[17]~60_combout  = (delay_timer[17] & (!\delay_timer[16]~59 )) # (!delay_timer[17] & ((\delay_timer[16]~59 ) # (GND)))
+// \delay_timer[17]~61  = CARRY((!\delay_timer[16]~59 ) # (!delay_timer[17]))
+
+	.dataa(delay_timer[17]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[16]~59 ),
+	.combout(\delay_timer[17]~60_combout ),
+	.cout(\delay_timer[17]~61 ));
+// synopsys translate_off
+defparam \delay_timer[17]~60 .lut_mask = 16'h5A5F;
+defparam \delay_timer[17]~60 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N11
+dffeas \delay_timer[17] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[17]~60_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[17]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[17] .is_wysiwyg = "true";
+defparam \delay_timer[17] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N12
+cycloneive_lcell_comb \delay_timer[18]~64 (
+// Equation(s):
+// \delay_timer[18]~64_combout  = (delay_timer[18] & (\delay_timer[17]~61  $ (GND))) # (!delay_timer[18] & (!\delay_timer[17]~61  & VCC))
+// \delay_timer[18]~65  = CARRY((delay_timer[18] & !\delay_timer[17]~61 ))
+
+	.dataa(delay_timer[18]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[17]~61 ),
+	.combout(\delay_timer[18]~64_combout ),
+	.cout(\delay_timer[18]~65 ));
+// synopsys translate_off
+defparam \delay_timer[18]~64 .lut_mask = 16'hA50A;
+defparam \delay_timer[18]~64 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N13
+dffeas \delay_timer[18] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[18]~64_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[18]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[18] .is_wysiwyg = "true";
+defparam \delay_timer[18] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N14
+cycloneive_lcell_comb \delay_timer[19]~66 (
+// Equation(s):
+// \delay_timer[19]~66_combout  = (delay_timer[19] & (!\delay_timer[18]~65 )) # (!delay_timer[19] & ((\delay_timer[18]~65 ) # (GND)))
+// \delay_timer[19]~67  = CARRY((!\delay_timer[18]~65 ) # (!delay_timer[19]))
+
+	.dataa(gnd),
+	.datab(delay_timer[19]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[18]~65 ),
+	.combout(\delay_timer[19]~66_combout ),
+	.cout(\delay_timer[19]~67 ));
+// synopsys translate_off
+defparam \delay_timer[19]~66 .lut_mask = 16'h3C3F;
+defparam \delay_timer[19]~66 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N15
+dffeas \delay_timer[19] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[19]~66_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[19]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[19] .is_wysiwyg = "true";
+defparam \delay_timer[19] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N16
+cycloneive_lcell_comb \delay_timer[20]~68 (
+// Equation(s):
+// \delay_timer[20]~68_combout  = (delay_timer[20] & (\delay_timer[19]~67  $ (GND))) # (!delay_timer[20] & (!\delay_timer[19]~67  & VCC))
+// \delay_timer[20]~69  = CARRY((delay_timer[20] & !\delay_timer[19]~67 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[20]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[19]~67 ),
+	.combout(\delay_timer[20]~68_combout ),
+	.cout(\delay_timer[20]~69 ));
+// synopsys translate_off
+defparam \delay_timer[20]~68 .lut_mask = 16'hC30C;
+defparam \delay_timer[20]~68 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N17
+dffeas \delay_timer[20] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[20]~68_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[20]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[20] .is_wysiwyg = "true";
+defparam \delay_timer[20] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N18
+cycloneive_lcell_comb \delay_timer[21]~70 (
+// Equation(s):
+// \delay_timer[21]~70_combout  = (delay_timer[21] & (!\delay_timer[20]~69 )) # (!delay_timer[21] & ((\delay_timer[20]~69 ) # (GND)))
+// \delay_timer[21]~71  = CARRY((!\delay_timer[20]~69 ) # (!delay_timer[21]))
+
+	.dataa(gnd),
+	.datab(delay_timer[21]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[20]~69 ),
+	.combout(\delay_timer[21]~70_combout ),
+	.cout(\delay_timer[21]~71 ));
+// synopsys translate_off
+defparam \delay_timer[21]~70 .lut_mask = 16'h3C3F;
+defparam \delay_timer[21]~70 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N19
+dffeas \delay_timer[21] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[21]~70_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[21]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[21] .is_wysiwyg = "true";
+defparam \delay_timer[21] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N20
+cycloneive_lcell_comb \delay_timer[22]~72 (
+// Equation(s):
+// \delay_timer[22]~72_combout  = (delay_timer[22] & (\delay_timer[21]~71  $ (GND))) # (!delay_timer[22] & (!\delay_timer[21]~71  & VCC))
+// \delay_timer[22]~73  = CARRY((delay_timer[22] & !\delay_timer[21]~71 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[22]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[21]~71 ),
+	.combout(\delay_timer[22]~72_combout ),
+	.cout(\delay_timer[22]~73 ));
+// synopsys translate_off
+defparam \delay_timer[22]~72 .lut_mask = 16'hC30C;
+defparam \delay_timer[22]~72 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N21
+dffeas \delay_timer[22] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[22]~72_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[22]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[22] .is_wysiwyg = "true";
+defparam \delay_timer[22] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N22
+cycloneive_lcell_comb \delay_timer[23]~74 (
+// Equation(s):
+// \delay_timer[23]~74_combout  = (delay_timer[23] & (!\delay_timer[22]~73 )) # (!delay_timer[23] & ((\delay_timer[22]~73 ) # (GND)))
+// \delay_timer[23]~75  = CARRY((!\delay_timer[22]~73 ) # (!delay_timer[23]))
+
+	.dataa(delay_timer[23]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[22]~73 ),
+	.combout(\delay_timer[23]~74_combout ),
+	.cout(\delay_timer[23]~75 ));
+// synopsys translate_off
+defparam \delay_timer[23]~74 .lut_mask = 16'h5A5F;
+defparam \delay_timer[23]~74 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N23
+dffeas \delay_timer[23] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[23]~74_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[23]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[23] .is_wysiwyg = "true";
+defparam \delay_timer[23] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y22_N24
+cycloneive_lcell_comb \delay_timer[24]~76 (
+// Equation(s):
+// \delay_timer[24]~76_combout  = \delay_timer[23]~75  $ (!delay_timer[24])
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(delay_timer[24]),
+	.cin(\delay_timer[23]~75 ),
+	.combout(\delay_timer[24]~76_combout ),
+	.cout());
+// synopsys translate_off
+defparam \delay_timer[24]~76 .lut_mask = 16'hF00F;
+defparam \delay_timer[24]~76 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y22_N25
+dffeas \delay_timer[24] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[24]~76_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[24]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[24] .is_wysiwyg = "true";
+defparam \delay_timer[24] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N18
+cycloneive_lcell_comb \delay_timer[20]~62 (
+// Equation(s):
+// \delay_timer[20]~62_combout  = (\state.STATE_WAIT~q  & (!\delay_timer[20]~25_combout  & (delay_timer[24]))) # (!\state.STATE_WAIT~q  & (((!\LessThan0~6_combout ))))
+
+	.dataa(\delay_timer[20]~25_combout ),
+	.datab(delay_timer[24]),
+	.datac(\state.STATE_WAIT~q ),
+	.datad(\LessThan0~6_combout ),
+	.cin(gnd),
+	.combout(\delay_timer[20]~62_combout ),
+	.cout());
+// synopsys translate_off
+defparam \delay_timer[20]~62 .lut_mask = 16'h404F;
+defparam \delay_timer[20]~62 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N9
+dffeas \delay_timer[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[0]~26_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[0] .is_wysiwyg = "true";
+defparam \delay_timer[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N10
+cycloneive_lcell_comb \delay_timer[1]~28 (
+// Equation(s):
+// \delay_timer[1]~28_combout  = (delay_timer[1] & (!\delay_timer[0]~27 )) # (!delay_timer[1] & ((\delay_timer[0]~27 ) # (GND)))
+// \delay_timer[1]~29  = CARRY((!\delay_timer[0]~27 ) # (!delay_timer[1]))
+
+	.dataa(delay_timer[1]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[0]~27 ),
+	.combout(\delay_timer[1]~28_combout ),
+	.cout(\delay_timer[1]~29 ));
+// synopsys translate_off
+defparam \delay_timer[1]~28 .lut_mask = 16'h5A5F;
+defparam \delay_timer[1]~28 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N11
+dffeas \delay_timer[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[1]~28_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[1] .is_wysiwyg = "true";
+defparam \delay_timer[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N12
+cycloneive_lcell_comb \delay_timer[2]~30 (
+// Equation(s):
+// \delay_timer[2]~30_combout  = (delay_timer[2] & (\delay_timer[1]~29  $ (GND))) # (!delay_timer[2] & (!\delay_timer[1]~29  & VCC))
+// \delay_timer[2]~31  = CARRY((delay_timer[2] & !\delay_timer[1]~29 ))
+
+	.dataa(delay_timer[2]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[1]~29 ),
+	.combout(\delay_timer[2]~30_combout ),
+	.cout(\delay_timer[2]~31 ));
+// synopsys translate_off
+defparam \delay_timer[2]~30 .lut_mask = 16'hA50A;
+defparam \delay_timer[2]~30 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N13
+dffeas \delay_timer[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[2]~30_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[2] .is_wysiwyg = "true";
+defparam \delay_timer[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N14
+cycloneive_lcell_comb \delay_timer[3]~32 (
+// Equation(s):
+// \delay_timer[3]~32_combout  = (delay_timer[3] & (!\delay_timer[2]~31 )) # (!delay_timer[3] & ((\delay_timer[2]~31 ) # (GND)))
+// \delay_timer[3]~33  = CARRY((!\delay_timer[2]~31 ) # (!delay_timer[3]))
+
+	.dataa(gnd),
+	.datab(delay_timer[3]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[2]~31 ),
+	.combout(\delay_timer[3]~32_combout ),
+	.cout(\delay_timer[3]~33 ));
+// synopsys translate_off
+defparam \delay_timer[3]~32 .lut_mask = 16'h3C3F;
+defparam \delay_timer[3]~32 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N15
+dffeas \delay_timer[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[3]~32_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[3] .is_wysiwyg = "true";
+defparam \delay_timer[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N16
+cycloneive_lcell_comb \delay_timer[4]~34 (
+// Equation(s):
+// \delay_timer[4]~34_combout  = (delay_timer[4] & (\delay_timer[3]~33  $ (GND))) # (!delay_timer[4] & (!\delay_timer[3]~33  & VCC))
+// \delay_timer[4]~35  = CARRY((delay_timer[4] & !\delay_timer[3]~33 ))
+
+	.dataa(gnd),
+	.datab(delay_timer[4]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[3]~33 ),
+	.combout(\delay_timer[4]~34_combout ),
+	.cout(\delay_timer[4]~35 ));
+// synopsys translate_off
+defparam \delay_timer[4]~34 .lut_mask = 16'hC30C;
+defparam \delay_timer[4]~34 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N17
+dffeas \delay_timer[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[4]~34_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[4] .is_wysiwyg = "true";
+defparam \delay_timer[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y23_N18
+cycloneive_lcell_comb \delay_timer[5]~36 (
+// Equation(s):
+// \delay_timer[5]~36_combout  = (delay_timer[5] & (!\delay_timer[4]~35 )) # (!delay_timer[5] & ((\delay_timer[4]~35 ) # (GND)))
+// \delay_timer[5]~37  = CARRY((!\delay_timer[4]~35 ) # (!delay_timer[5]))
+
+	.dataa(gnd),
+	.datab(delay_timer[5]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\delay_timer[4]~35 ),
+	.combout(\delay_timer[5]~36_combout ),
+	.cout(\delay_timer[5]~37 ));
+// synopsys translate_off
+defparam \delay_timer[5]~36 .lut_mask = 16'h3C3F;
+defparam \delay_timer[5]~36 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N19
+dffeas \delay_timer[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[5]~36_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[5] .is_wysiwyg = "true";
+defparam \delay_timer[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X44_Y23_N21
+dffeas \delay_timer[6] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\delay_timer[6]~38_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\delay_timer[20]~62_combout ),
+	.sload(gnd),
+	.ena(\delay_timer[20]~63_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(delay_timer[6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \delay_timer[6] .is_wysiwyg = "true";
+defparam \delay_timer[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N8
+cycloneive_lcell_comb \LessThan1~0 (
+// Equation(s):
+// \LessThan1~0_combout  = (!delay_timer[17] & (!delay_timer[10] & (!delay_timer[15] & !delay_timer[9])))
+
+	.dataa(delay_timer[17]),
+	.datab(delay_timer[10]),
+	.datac(delay_timer[15]),
+	.datad(delay_timer[9]),
+	.cin(gnd),
+	.combout(\LessThan1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~0 .lut_mask = 16'h0001;
+defparam \LessThan1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N10
+cycloneive_lcell_comb \LessThan1~1 (
+// Equation(s):
+// \LessThan1~1_combout  = (!delay_timer[6] & (!delay_timer[7] & (\LessThan1~0_combout  & !delay_timer[8])))
+
+	.dataa(delay_timer[6]),
+	.datab(delay_timer[7]),
+	.datac(\LessThan1~0_combout ),
+	.datad(delay_timer[8]),
+	.cin(gnd),
+	.combout(\LessThan1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~1 .lut_mask = 16'h0010;
+defparam \LessThan1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N24
+cycloneive_lcell_comb \LessThan1~4 (
+// Equation(s):
+// \LessThan1~4_combout  = (((!delay_timer[17] & !delay_timer[16])) # (!delay_timer[18])) # (!delay_timer[19])
+
+	.dataa(delay_timer[19]),
+	.datab(delay_timer[18]),
+	.datac(delay_timer[17]),
+	.datad(delay_timer[16]),
+	.cin(gnd),
+	.combout(\LessThan1~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~4 .lut_mask = 16'h777F;
+defparam \LessThan1~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N18
+cycloneive_lcell_comb \LessThan1~5 (
+// Equation(s):
+// \LessThan1~5_combout  = (((\LessThan1~4_combout ) # (!delay_timer[20])) # (!delay_timer[21])) # (!delay_timer[22])
+
+	.dataa(delay_timer[22]),
+	.datab(delay_timer[21]),
+	.datac(delay_timer[20]),
+	.datad(\LessThan1~4_combout ),
+	.cin(gnd),
+	.combout(\LessThan1~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~5 .lut_mask = 16'hFF7F;
+defparam \LessThan1~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N12
+cycloneive_lcell_comb \LessThan1~2 (
+// Equation(s):
+// \LessThan1~2_combout  = (delay_timer[13] & (delay_timer[14] & delay_timer[12]))
+
+	.dataa(delay_timer[13]),
+	.datab(gnd),
+	.datac(delay_timer[14]),
+	.datad(delay_timer[12]),
+	.cin(gnd),
+	.combout(\LessThan1~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~2 .lut_mask = 16'hA000;
+defparam \LessThan1~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N22
+cycloneive_lcell_comb \LessThan1~3 (
+// Equation(s):
+// \LessThan1~3_combout  = (!delay_timer[15] & (!delay_timer[17] & ((!\LessThan1~2_combout ) # (!delay_timer[11]))))
+
+	.dataa(delay_timer[15]),
+	.datab(delay_timer[11]),
+	.datac(delay_timer[17]),
+	.datad(\LessThan1~2_combout ),
+	.cin(gnd),
+	.combout(\LessThan1~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \LessThan1~3 .lut_mask = 16'h0105;
+defparam \LessThan1~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y20_N4
+cycloneive_lcell_comb \delay_timer[20]~25 (
+// Equation(s):
+// \delay_timer[20]~25_combout  = (!delay_timer[23] & ((\LessThan1~1_combout ) # ((\LessThan1~5_combout ) # (\LessThan1~3_combout ))))
+
+	.dataa(\LessThan1~1_combout ),
+	.datab(\LessThan1~5_combout ),
+	.datac(\LessThan1~3_combout ),
+	.datad(delay_timer[23]),
+	.cin(gnd),
+	.combout(\delay_timer[20]~25_combout ),
+	.cout());
+// synopsys translate_off
+defparam \delay_timer[20]~25 .lut_mask = 16'h00FE;
+defparam \delay_timer[20]~25 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N26
+cycloneive_lcell_comb \Selector28~2 (
+// Equation(s):
+// \Selector28~2_combout  = (\delay_timer[20]~25_combout ) # (((\i2c_master|busy~q ) # (!\state.STATE_WAIT~q )) # (!delay_timer[24]))
+
+	.dataa(\delay_timer[20]~25_combout ),
+	.datab(delay_timer[24]),
+	.datac(\state.STATE_WAIT~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\Selector28~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector28~2 .lut_mask = 16'hFFBF;
+defparam \Selector28~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N28
+cycloneive_lcell_comb \Selector27~2 (
+// Equation(s):
+// \Selector27~2_combout  = (!\Selector28~2_combout  & ((!\i2c_master|busy~q ) # (!\state.STATE_SEND~q )))
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(gnd),
+	.datac(\Selector28~2_combout ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\Selector27~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector27~2 .lut_mask = 16'h050F;
+defparam \Selector27~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N29
+dffeas \state.STATE_LOAD (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\Selector27~2_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\state.STATE_LOAD~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \state.STATE_LOAD .is_wysiwyg = "true";
+defparam \state.STATE_LOAD .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N14
+cycloneive_lcell_comb \Selector28~1 (
+// Equation(s):
+// \Selector28~1_combout  = (\state.STATE_LOAD~q  & ((!\i2c_master|busy~q ) # (!\state.STATE_SEND~q )))
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(\state.STATE_LOAD~q ),
+	.datac(gnd),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\Selector28~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector28~1 .lut_mask = 16'h44CC;
+defparam \Selector28~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N6
+cycloneive_lcell_comb \Selector28~4 (
+// Equation(s):
+// \Selector28~4_combout  = (\Selector28~1_combout ) # ((\Selector26~0_combout  & (\state.STATE_SEND~q  & !\Selector28~3_combout )))
+
+	.dataa(\Selector28~1_combout ),
+	.datab(\Selector26~0_combout ),
+	.datac(\state.STATE_SEND~q ),
+	.datad(\Selector28~3_combout ),
+	.cin(gnd),
+	.combout(\Selector28~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Selector28~4 .lut_mask = 16'hAAEA;
+defparam \Selector28~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N7
+dffeas \state.STATE_SEND (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\Selector28~4_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\state.STATE_SEND~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \state.STATE_SEND .is_wysiwyg = "true";
+defparam \state.STATE_SEND .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N12
+cycloneive_lcell_comb \i2c_start~0 (
+// Equation(s):
+// \i2c_start~0_combout  = (\state.STATE_SEND~q  & ((!\i2c_master|busy~q ))) # (!\state.STATE_SEND~q  & (\i2c_start~q ))
+
+	.dataa(\state.STATE_SEND~q ),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_start~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_start~0 .lut_mask = 16'h50FA;
+defparam \i2c_start~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N13
+dffeas i2c_start(
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_start~0_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_start~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam i2c_start.is_wysiwyg = "true";
+defparam i2c_start.power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N30
+cycloneive_lcell_comb \i2c_master|always0~3 (
+// Equation(s):
+// \i2c_master|always0~3_combout  = (\i2c_start~q  & !\i2c_master|busy~q )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|always0~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|always0~3 .lut_mask = 16'h00F0;
+defparam \i2c_master|always0~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N28
+cycloneive_lcell_comb \i2c_master|step[2]~21 (
+// Equation(s):
+// \i2c_master|step[2]~21_combout  = ((\i2c_start~q  & !\i2c_master|busy~q )) # (!\i2c_master|sda_out~0_combout )
+
+	.dataa(gnd),
+	.datab(\i2c_master|sda_out~0_combout ),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|step[2]~21_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|step[2]~21 .lut_mask = 16'h33F3;
+defparam \i2c_master|step[2]~21 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N4
+cycloneive_lcell_comb \i2c_master|timer[0]~9 (
+// Equation(s):
+// \i2c_master|timer[0]~9_combout  = \i2c_master|timer [0] $ (VCC)
+// \i2c_master|timer[0]~10  = CARRY(\i2c_master|timer [0])
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [0]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\i2c_master|timer[0]~9_combout ),
+	.cout(\i2c_master|timer[0]~10 ));
+// synopsys translate_off
+defparam \i2c_master|timer[0]~9 .lut_mask = 16'h33CC;
+defparam \i2c_master|timer[0]~9 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N6
+cycloneive_lcell_comb \i2c_master|timer[1]~11 (
+// Equation(s):
+// \i2c_master|timer[1]~11_combout  = (\i2c_master|timer [1] & (!\i2c_master|timer[0]~10 )) # (!\i2c_master|timer [1] & ((\i2c_master|timer[0]~10 ) # (GND)))
+// \i2c_master|timer[1]~12  = CARRY((!\i2c_master|timer[0]~10 ) # (!\i2c_master|timer [1]))
+
+	.dataa(\i2c_master|timer [1]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[0]~10 ),
+	.combout(\i2c_master|timer[1]~11_combout ),
+	.cout(\i2c_master|timer[1]~12 ));
+// synopsys translate_off
+defparam \i2c_master|timer[1]~11 .lut_mask = 16'h5A5F;
+defparam \i2c_master|timer[1]~11 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N8
+cycloneive_lcell_comb \i2c_master|timer[2]~13 (
+// Equation(s):
+// \i2c_master|timer[2]~13_combout  = (\i2c_master|timer [2] & (\i2c_master|timer[1]~12  $ (GND))) # (!\i2c_master|timer [2] & (!\i2c_master|timer[1]~12  & VCC))
+// \i2c_master|timer[2]~14  = CARRY((\i2c_master|timer [2] & !\i2c_master|timer[1]~12 ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [2]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[1]~12 ),
+	.combout(\i2c_master|timer[2]~13_combout ),
+	.cout(\i2c_master|timer[2]~14 ));
+// synopsys translate_off
+defparam \i2c_master|timer[2]~13 .lut_mask = 16'hC30C;
+defparam \i2c_master|timer[2]~13 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N24
+cycloneive_lcell_comb \i2c_master|timer[8]~20 (
+// Equation(s):
+// \i2c_master|timer[8]~20_combout  = (\i2c_start~q ) # (\i2c_master|busy~q )
+
+	.dataa(gnd),
+	.datab(\i2c_start~q ),
+	.datac(gnd),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|timer[8]~20_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|timer[8]~20 .lut_mask = 16'hFFCC;
+defparam \i2c_master|timer[8]~20 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N9
+dffeas \i2c_master|timer[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[2]~13_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[2] .is_wysiwyg = "true";
+defparam \i2c_master|timer[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N10
+cycloneive_lcell_comb \i2c_master|timer[3]~15 (
+// Equation(s):
+// \i2c_master|timer[3]~15_combout  = (\i2c_master|timer [3] & (!\i2c_master|timer[2]~14 )) # (!\i2c_master|timer [3] & ((\i2c_master|timer[2]~14 ) # (GND)))
+// \i2c_master|timer[3]~16  = CARRY((!\i2c_master|timer[2]~14 ) # (!\i2c_master|timer [3]))
+
+	.dataa(\i2c_master|timer [3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[2]~14 ),
+	.combout(\i2c_master|timer[3]~15_combout ),
+	.cout(\i2c_master|timer[3]~16 ));
+// synopsys translate_off
+defparam \i2c_master|timer[3]~15 .lut_mask = 16'h5A5F;
+defparam \i2c_master|timer[3]~15 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N11
+dffeas \i2c_master|timer[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[3]~15_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[3] .is_wysiwyg = "true";
+defparam \i2c_master|timer[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N12
+cycloneive_lcell_comb \i2c_master|timer[4]~17 (
+// Equation(s):
+// \i2c_master|timer[4]~17_combout  = (\i2c_master|timer [4] & (\i2c_master|timer[3]~16  $ (GND))) # (!\i2c_master|timer [4] & (!\i2c_master|timer[3]~16  & VCC))
+// \i2c_master|timer[4]~18  = CARRY((\i2c_master|timer [4] & !\i2c_master|timer[3]~16 ))
+
+	.dataa(\i2c_master|timer [4]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[3]~16 ),
+	.combout(\i2c_master|timer[4]~17_combout ),
+	.cout(\i2c_master|timer[4]~18 ));
+// synopsys translate_off
+defparam \i2c_master|timer[4]~17 .lut_mask = 16'hA50A;
+defparam \i2c_master|timer[4]~17 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N13
+dffeas \i2c_master|timer[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[4]~17_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[4] .is_wysiwyg = "true";
+defparam \i2c_master|timer[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N14
+cycloneive_lcell_comb \i2c_master|timer[5]~21 (
+// Equation(s):
+// \i2c_master|timer[5]~21_combout  = (\i2c_master|timer [5] & (!\i2c_master|timer[4]~18 )) # (!\i2c_master|timer [5] & ((\i2c_master|timer[4]~18 ) # (GND)))
+// \i2c_master|timer[5]~22  = CARRY((!\i2c_master|timer[4]~18 ) # (!\i2c_master|timer [5]))
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [5]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[4]~18 ),
+	.combout(\i2c_master|timer[5]~21_combout ),
+	.cout(\i2c_master|timer[5]~22 ));
+// synopsys translate_off
+defparam \i2c_master|timer[5]~21 .lut_mask = 16'h3C3F;
+defparam \i2c_master|timer[5]~21 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N15
+dffeas \i2c_master|timer[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[5]~21_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[5] .is_wysiwyg = "true";
+defparam \i2c_master|timer[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N16
+cycloneive_lcell_comb \i2c_master|timer[6]~23 (
+// Equation(s):
+// \i2c_master|timer[6]~23_combout  = (\i2c_master|timer [6] & (\i2c_master|timer[5]~22  $ (GND))) # (!\i2c_master|timer [6] & (!\i2c_master|timer[5]~22  & VCC))
+// \i2c_master|timer[6]~24  = CARRY((\i2c_master|timer [6] & !\i2c_master|timer[5]~22 ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [6]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[5]~22 ),
+	.combout(\i2c_master|timer[6]~23_combout ),
+	.cout(\i2c_master|timer[6]~24 ));
+// synopsys translate_off
+defparam \i2c_master|timer[6]~23 .lut_mask = 16'hC30C;
+defparam \i2c_master|timer[6]~23 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N17
+dffeas \i2c_master|timer[6] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[6]~23_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[6] .is_wysiwyg = "true";
+defparam \i2c_master|timer[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N18
+cycloneive_lcell_comb \i2c_master|timer[7]~25 (
+// Equation(s):
+// \i2c_master|timer[7]~25_combout  = (\i2c_master|timer [7] & (!\i2c_master|timer[6]~24 )) # (!\i2c_master|timer [7] & ((\i2c_master|timer[6]~24 ) # (GND)))
+// \i2c_master|timer[7]~26  = CARRY((!\i2c_master|timer[6]~24 ) # (!\i2c_master|timer [7]))
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [7]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|timer[6]~24 ),
+	.combout(\i2c_master|timer[7]~25_combout ),
+	.cout(\i2c_master|timer[7]~26 ));
+// synopsys translate_off
+defparam \i2c_master|timer[7]~25 .lut_mask = 16'h3C3F;
+defparam \i2c_master|timer[7]~25 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N19
+dffeas \i2c_master|timer[7] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[7]~25_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[7] .is_wysiwyg = "true";
+defparam \i2c_master|timer[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N20
+cycloneive_lcell_comb \i2c_master|timer[8]~27 (
+// Equation(s):
+// \i2c_master|timer[8]~27_combout  = \i2c_master|timer[7]~26  $ (!\i2c_master|timer [8])
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\i2c_master|timer [8]),
+	.cin(\i2c_master|timer[7]~26 ),
+	.combout(\i2c_master|timer[8]~27_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|timer[8]~27 .lut_mask = 16'hF00F;
+defparam \i2c_master|timer[8]~27 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N21
+dffeas \i2c_master|timer[8] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[8]~27_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [8]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[8] .is_wysiwyg = "true";
+defparam \i2c_master|timer[8] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N24
+cycloneive_lcell_comb \i2c_master|LessThan0~0 (
+// Equation(s):
+// \i2c_master|LessThan0~0_combout  = (\i2c_master|timer [4] & (\i2c_master|timer [6] & (\i2c_master|timer [5] & \i2c_master|timer [7])))
+
+	.dataa(\i2c_master|timer [4]),
+	.datab(\i2c_master|timer [6]),
+	.datac(\i2c_master|timer [5]),
+	.datad(\i2c_master|timer [7]),
+	.cin(gnd),
+	.combout(\i2c_master|LessThan0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|LessThan0~0 .lut_mask = 16'h8000;
+defparam \i2c_master|LessThan0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y23_N4
+cycloneive_lcell_comb \i2c_master|timer[8]~19 (
+// Equation(s):
+// \i2c_master|timer[8]~19_combout  = (\i2c_master|always0~3_combout ) # ((!\i2c_master|LessThan0~1_combout  & (\i2c_master|timer [8] & \i2c_master|LessThan0~0_combout )))
+
+	.dataa(\i2c_master|always0~3_combout ),
+	.datab(\i2c_master|LessThan0~1_combout ),
+	.datac(\i2c_master|timer [8]),
+	.datad(\i2c_master|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|timer[8]~19_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|timer[8]~19 .lut_mask = 16'hBAAA;
+defparam \i2c_master|timer[8]~19 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N5
+dffeas \i2c_master|timer[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[0]~9_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[0] .is_wysiwyg = "true";
+defparam \i2c_master|timer[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X49_Y23_N7
+dffeas \i2c_master|timer[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|timer[1]~11_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(\i2c_master|timer[8]~19_combout ),
+	.sload(gnd),
+	.ena(\i2c_master|timer[8]~20_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|timer [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|timer[1] .is_wysiwyg = "true";
+defparam \i2c_master|timer[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y23_N24
+cycloneive_lcell_comb \i2c_master|LessThan0~1 (
+// Equation(s):
+// \i2c_master|LessThan0~1_combout  = (!\i2c_master|timer [2] & (!\i2c_master|timer [3] & ((!\i2c_master|timer [0]) # (!\i2c_master|timer [1]))))
+
+	.dataa(\i2c_master|timer [1]),
+	.datab(\i2c_master|timer [2]),
+	.datac(\i2c_master|timer [3]),
+	.datad(\i2c_master|timer [0]),
+	.cin(gnd),
+	.combout(\i2c_master|LessThan0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|LessThan0~1 .lut_mask = 16'h0103;
+defparam \i2c_master|LessThan0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y23_N26
+cycloneive_lcell_comb \i2c_master|LessThan0~2 (
+// Equation(s):
+// \i2c_master|LessThan0~2_combout  = (\i2c_master|LessThan0~1_combout ) # ((!\i2c_master|LessThan0~0_combout ) # (!\i2c_master|timer [8]))
+
+	.dataa(gnd),
+	.datab(\i2c_master|LessThan0~1_combout ),
+	.datac(\i2c_master|timer [8]),
+	.datad(\i2c_master|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|LessThan0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|LessThan0~2 .lut_mask = 16'hCFFF;
+defparam \i2c_master|LessThan0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N26
+cycloneive_lcell_comb \i2c_master|step[2]~10 (
+// Equation(s):
+// \i2c_master|step[2]~10_combout  = (\i2c_master|busy~q  & (((!\i2c_master|sda_out~0_combout )) # (!\i2c_master|LessThan0~2_combout ))) # (!\i2c_master|busy~q  & (((\i2c_start~q ))))
+
+	.dataa(\i2c_master|LessThan0~2_combout ),
+	.datab(\i2c_master|sda_out~0_combout ),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|step[2]~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|step[2]~10 .lut_mask = 16'h77F0;
+defparam \i2c_master|step[2]~10 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N1
+dffeas \i2c_master|step[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[0]~8_combout ),
+	.asdata(\i2c_master|always0~3_combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[0] .is_wysiwyg = "true";
+defparam \i2c_master|step[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N2
+cycloneive_lcell_comb \i2c_master|step[1]~11 (
+// Equation(s):
+// \i2c_master|step[1]~11_combout  = (\i2c_master|step [1] & (!\i2c_master|step[0]~9 )) # (!\i2c_master|step [1] & ((\i2c_master|step[0]~9 ) # (GND)))
+// \i2c_master|step[1]~12  = CARRY((!\i2c_master|step[0]~9 ) # (!\i2c_master|step [1]))
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [1]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|step[0]~9 ),
+	.combout(\i2c_master|step[1]~11_combout ),
+	.cout(\i2c_master|step[1]~12 ));
+// synopsys translate_off
+defparam \i2c_master|step[1]~11 .lut_mask = 16'h3C3F;
+defparam \i2c_master|step[1]~11 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N30
+cycloneive_lcell_comb \~GND (
+// Equation(s):
+// \~GND~combout  = GND
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\~GND~combout ),
+	.cout());
+// synopsys translate_off
+defparam \~GND .lut_mask = 16'h0000;
+defparam \~GND .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N3
+dffeas \i2c_master|step[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[1]~11_combout ),
+	.asdata(\~GND~combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[1] .is_wysiwyg = "true";
+defparam \i2c_master|step[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N4
+cycloneive_lcell_comb \i2c_master|step[2]~13 (
+// Equation(s):
+// \i2c_master|step[2]~13_combout  = (\i2c_master|step [2] & (\i2c_master|step[1]~12  $ (GND))) # (!\i2c_master|step [2] & (!\i2c_master|step[1]~12  & VCC))
+// \i2c_master|step[2]~14  = CARRY((\i2c_master|step [2] & !\i2c_master|step[1]~12 ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [2]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|step[1]~12 ),
+	.combout(\i2c_master|step[2]~13_combout ),
+	.cout(\i2c_master|step[2]~14 ));
+// synopsys translate_off
+defparam \i2c_master|step[2]~13 .lut_mask = 16'hC30C;
+defparam \i2c_master|step[2]~13 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N5
+dffeas \i2c_master|step[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[2]~13_combout ),
+	.asdata(\~GND~combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[2] .is_wysiwyg = "true";
+defparam \i2c_master|step[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N6
+cycloneive_lcell_comb \i2c_master|step[3]~15 (
+// Equation(s):
+// \i2c_master|step[3]~15_combout  = (\i2c_master|step [3] & (!\i2c_master|step[2]~14 )) # (!\i2c_master|step [3] & ((\i2c_master|step[2]~14 ) # (GND)))
+// \i2c_master|step[3]~16  = CARRY((!\i2c_master|step[2]~14 ) # (!\i2c_master|step [3]))
+
+	.dataa(\i2c_master|step [3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|step[2]~14 ),
+	.combout(\i2c_master|step[3]~15_combout ),
+	.cout(\i2c_master|step[3]~16 ));
+// synopsys translate_off
+defparam \i2c_master|step[3]~15 .lut_mask = 16'h5A5F;
+defparam \i2c_master|step[3]~15 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N7
+dffeas \i2c_master|step[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[3]~15_combout ),
+	.asdata(\~GND~combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[3] .is_wysiwyg = "true";
+defparam \i2c_master|step[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N8
+cycloneive_lcell_comb \i2c_master|step[4]~17 (
+// Equation(s):
+// \i2c_master|step[4]~17_combout  = (\i2c_master|step [4] & (\i2c_master|step[3]~16  $ (GND))) # (!\i2c_master|step [4] & (!\i2c_master|step[3]~16  & VCC))
+// \i2c_master|step[4]~18  = CARRY((\i2c_master|step [4] & !\i2c_master|step[3]~16 ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [4]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\i2c_master|step[3]~16 ),
+	.combout(\i2c_master|step[4]~17_combout ),
+	.cout(\i2c_master|step[4]~18 ));
+// synopsys translate_off
+defparam \i2c_master|step[4]~17 .lut_mask = 16'hC30C;
+defparam \i2c_master|step[4]~17 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N9
+dffeas \i2c_master|step[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[4]~17_combout ),
+	.asdata(\~GND~combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[4] .is_wysiwyg = "true";
+defparam \i2c_master|step[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N10
+cycloneive_lcell_comb \i2c_master|step[5]~19 (
+// Equation(s):
+// \i2c_master|step[5]~19_combout  = \i2c_master|step[4]~18  $ (\i2c_master|step [5])
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\i2c_master|step [5]),
+	.cin(\i2c_master|step[4]~18 ),
+	.combout(\i2c_master|step[5]~19_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|step[5]~19 .lut_mask = 16'h0FF0;
+defparam \i2c_master|step[5]~19 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X48_Y22_N11
+dffeas \i2c_master|step[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|step[5]~19_combout ),
+	.asdata(\~GND~combout ),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(\i2c_master|step[2]~21_combout ),
+	.ena(\i2c_master|step[2]~10_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|step [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|step[5] .is_wysiwyg = "true";
+defparam \i2c_master|step[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N0
+cycloneive_lcell_comb \i2c_master|Equal3~1 (
+// Equation(s):
+// \i2c_master|Equal3~1_combout  = (!\i2c_master|timer [1] & (\i2c_master|timer [0] & !\i2c_master|timer [8]))
+
+	.dataa(\i2c_master|timer [1]),
+	.datab(gnd),
+	.datac(\i2c_master|timer [0]),
+	.datad(\i2c_master|timer [8]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal3~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal3~1 .lut_mask = 16'h0050;
+defparam \i2c_master|Equal3~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N2
+cycloneive_lcell_comb \i2c_master|Equal3~2 (
+// Equation(s):
+// \i2c_master|Equal3~2_combout  = (\i2c_master|timer [3] & (\i2c_master|Equal3~1_combout  & (!\i2c_master|timer [2] & \i2c_master|LessThan0~0_combout )))
+
+	.dataa(\i2c_master|timer [3]),
+	.datab(\i2c_master|Equal3~1_combout ),
+	.datac(\i2c_master|timer [2]),
+	.datad(\i2c_master|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|Equal3~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal3~2 .lut_mask = 16'h0800;
+defparam \i2c_master|Equal3~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N16
+cycloneive_lcell_comb \i2c_master|always0~0 (
+// Equation(s):
+// \i2c_master|always0~0_combout  = (\i2c_master|step [3] & (\i2c_master|step [4] & (\i2c_master|step [2] & \i2c_master|step [1])))
+
+	.dataa(\i2c_master|step [3]),
+	.datab(\i2c_master|step [4]),
+	.datac(\i2c_master|step [2]),
+	.datad(\i2c_master|step [1]),
+	.cin(gnd),
+	.combout(\i2c_master|always0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|always0~0 .lut_mask = 16'h8000;
+defparam \i2c_master|always0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N24
+cycloneive_lcell_comb \i2c_master|sda_out~0 (
+// Equation(s):
+// \i2c_master|sda_out~0_combout  = (\i2c_master|step [5]) # (((!\i2c_master|always0~0_combout ) # (!\i2c_master|Equal3~2_combout )) # (!\i2c_master|step [0]))
+
+	.dataa(\i2c_master|step [5]),
+	.datab(\i2c_master|step [0]),
+	.datac(\i2c_master|Equal3~2_combout ),
+	.datad(\i2c_master|always0~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~0 .lut_mask = 16'hBFFF;
+defparam \i2c_master|sda_out~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N2
+cycloneive_lcell_comb \i2c_master|busy~2 (
+// Equation(s):
+// \i2c_master|busy~2_combout  = (\i2c_master|busy~q  & (\i2c_master|sda_out~0_combout )) # (!\i2c_master|busy~q  & ((\i2c_start~q )))
+
+	.dataa(\i2c_master|sda_out~0_combout ),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|busy~q ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\i2c_master|busy~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|busy~2 .lut_mask = 16'hACAC;
+defparam \i2c_master|busy~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X51_Y18_N3
+dffeas \i2c_master|busy (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|busy~2_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|busy~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|busy .is_wysiwyg = "true";
+defparam \i2c_master|busy .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N20
+cycloneive_lcell_comb \Decoder1~0 (
+// Equation(s):
+// \Decoder1~0_combout  = (!rom_index[3] & (!rom_index[1] & (rom_index[4] & rom_index[2])))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[1]),
+	.datac(rom_index[4]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\Decoder1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Decoder1~0 .lut_mask = 16'h1000;
+defparam \Decoder1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N26
+cycloneive_lcell_comb \Decoder1~1 (
+// Equation(s):
+// \Decoder1~1_combout  = (!rom_index[0] & \Decoder1~0_combout )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(rom_index[0]),
+	.datad(\Decoder1~0_combout ),
+	.cin(gnd),
+	.combout(\Decoder1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \Decoder1~1 .lut_mask = 16'h0F00;
+defparam \Decoder1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N30
+cycloneive_lcell_comb \reg_addr[7]~0 (
+// Equation(s):
+// \reg_addr[7]~0_combout  = (\rst_n~input_o  & \state.STATE_LOAD~q )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(\rst_n~input_o ),
+	.datad(\state.STATE_LOAD~q ),
+	.cin(gnd),
+	.combout(\reg_addr[7]~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \reg_addr[7]~0 .lut_mask = 16'hF000;
+defparam \reg_addr[7]~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N27
+dffeas \reg_addr[7] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\Decoder1~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[7] .is_wysiwyg = "true";
+defparam \reg_addr[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N20
+cycloneive_lcell_comb \WideOr0~0 (
+// Equation(s):
+// \WideOr0~0_combout  = (rom_index[1]) # ((rom_index[0] & rom_index[4]))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\WideOr0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr0~0 .lut_mask = 16'hF8F8;
+defparam \WideOr0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N0
+cycloneive_lcell_comb \WideOr0~1 (
+// Equation(s):
+// \WideOr0~1_combout  = (rom_index[3] & (!rom_index[4] & ((\WideOr0~0_combout ) # (rom_index[2])))) # (!rom_index[3] & (rom_index[4] & ((!rom_index[2]) # (!\WideOr0~0_combout ))))
+
+	.dataa(rom_index[3]),
+	.datab(\WideOr0~0_combout ),
+	.datac(rom_index[4]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr0~1 .lut_mask = 16'h1A58;
+defparam \WideOr0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N1
+dffeas \reg_addr[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr0~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[5] .is_wysiwyg = "true";
+defparam \reg_addr[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N30
+cycloneive_lcell_comb \WideOr1~0 (
+// Equation(s):
+// \WideOr1~0_combout  = (rom_index[2] & (!rom_index[0] & ((!rom_index[1]) # (!rom_index[4])))) # (!rom_index[2] & (rom_index[1] $ (((rom_index[0] & !rom_index[4])))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr1~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr1~0 .lut_mask = 16'h15D2;
+defparam \WideOr1~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N26
+cycloneive_lcell_comb \WideOr1~1 (
+// Equation(s):
+// \WideOr1~1_combout  = (\WideOr1~0_combout  & (((rom_index[0] & !rom_index[4])) # (!rom_index[3]))) # (!\WideOr1~0_combout  & (!rom_index[4] & (rom_index[0] $ (rom_index[3]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(\WideOr1~0_combout ),
+	.datad(rom_index[3]),
+	.cin(gnd),
+	.combout(\WideOr1~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr1~1 .lut_mask = 16'h21F2;
+defparam \WideOr1~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N27
+dffeas \reg_addr[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr1~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[4] .is_wysiwyg = "true";
+defparam \reg_addr[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N30
+cycloneive_lcell_comb \WideOr3~0 (
+// Equation(s):
+// \WideOr3~0_combout  = (rom_index[1] & (((!rom_index[4] & rom_index[2])))) # (!rom_index[1] & (!rom_index[2] & (rom_index[3] $ (rom_index[4]))))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[1]),
+	.datac(rom_index[4]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr3~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr3~0 .lut_mask = 16'h0C12;
+defparam \WideOr3~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N31
+dffeas \reg_addr[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr3~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[2] .is_wysiwyg = "true";
+defparam \reg_addr[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N6
+cycloneive_lcell_comb \WideOr7~0 (
+// Equation(s):
+// \WideOr7~0_combout  = (rom_index[1]) # ((rom_index[4] & ((!rom_index[2]) # (!rom_index[0]))) # (!rom_index[4] & ((rom_index[2]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr7~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr7~0 .lut_mask = 16'hF7FC;
+defparam \WideOr7~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N12
+cycloneive_lcell_comb \WideOr7~1 (
+// Equation(s):
+// \WideOr7~1_combout  = (!rom_index[3] & !\WideOr7~0_combout )
+
+	.dataa(rom_index[3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\WideOr7~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr7~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr7~1 .lut_mask = 16'h0055;
+defparam \WideOr7~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N13
+dffeas \reg_data[6] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr7~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[6] .is_wysiwyg = "true";
+defparam \reg_data[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N28
+cycloneive_lcell_comb \WideOr9~0 (
+// Equation(s):
+// \WideOr9~0_combout  = (rom_index[1] & (((rom_index[4]) # (!rom_index[2])) # (!rom_index[0]))) # (!rom_index[1] & ((rom_index[4] $ (rom_index[2]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr9~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr9~0 .lut_mask = 16'hD3FC;
+defparam \WideOr9~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N6
+cycloneive_lcell_comb \WideOr9~1 (
+// Equation(s):
+// \WideOr9~1_combout  = (!rom_index[3] & !\WideOr9~0_combout )
+
+	.dataa(rom_index[3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\WideOr9~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr9~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr9~1 .lut_mask = 16'h0055;
+defparam \WideOr9~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N7
+dffeas \reg_data[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr9~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[3] .is_wysiwyg = "true";
+defparam \reg_data[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N2
+cycloneive_lcell_comb \WideOr11~0 (
+// Equation(s):
+// \WideOr11~0_combout  = (rom_index[2] & (((!rom_index[0])))) # (!rom_index[2] & ((rom_index[3]) # ((rom_index[1]))))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[0]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr11~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr11~0 .lut_mask = 16'h33FA;
+defparam \WideOr11~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N22
+cycloneive_lcell_comb \WideOr11~1 (
+// Equation(s):
+// \WideOr11~1_combout  = (!rom_index[4] & !\WideOr11~0_combout )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(rom_index[4]),
+	.datad(\WideOr11~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr11~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr11~1 .lut_mask = 16'h000F;
+defparam \WideOr11~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N23
+dffeas \reg_data[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr11~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[0] .is_wysiwyg = "true";
+defparam \reg_data[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N20
+cycloneive_lcell_comb \i2c_master|Equal5~0 (
+// Equation(s):
+// \i2c_master|Equal5~0_combout  = (!\i2c_master|step [4] & (!\i2c_master|step [2] & !\i2c_master|step [3]))
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [4]),
+	.datac(\i2c_master|step [2]),
+	.datad(\i2c_master|step [3]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal5~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal5~0 .lut_mask = 16'h0003;
+defparam \i2c_master|Equal5~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N22
+cycloneive_lcell_comb \i2c_master|Equal6~0 (
+// Equation(s):
+// \i2c_master|Equal6~0_combout  = (!\i2c_master|step [5] & (\i2c_master|Equal5~0_combout  & (\i2c_master|step [1] & !\i2c_master|step [0])))
+
+	.dataa(\i2c_master|step [5]),
+	.datab(\i2c_master|Equal5~0_combout ),
+	.datac(\i2c_master|step [1]),
+	.datad(\i2c_master|step [0]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal6~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal6~0 .lut_mask = 16'h0040;
+defparam \i2c_master|Equal6~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N14
+cycloneive_lcell_comb \i2c_master|Equal5~1 (
+// Equation(s):
+// \i2c_master|Equal5~1_combout  = (!\i2c_master|step [5] & (\i2c_master|Equal5~0_combout  & (!\i2c_master|step [1] & \i2c_master|step [0])))
+
+	.dataa(\i2c_master|step [5]),
+	.datab(\i2c_master|Equal5~0_combout ),
+	.datac(\i2c_master|step [1]),
+	.datad(\i2c_master|step [0]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal5~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal5~1 .lut_mask = 16'h0400;
+defparam \i2c_master|Equal5~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N0
+cycloneive_lcell_comb \i2c_master|shift_reg~0 (
+// Equation(s):
+// \i2c_master|shift_reg~0_combout  = (!\i2c_master|Equal6~0_combout  & (!\i2c_master|Equal5~1_combout  & \i2c_master|busy~q ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|Equal6~0_combout ),
+	.datac(\i2c_master|Equal5~1_combout ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~0 .lut_mask = 16'h0300;
+defparam \i2c_master|shift_reg~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N28
+cycloneive_lcell_comb \i2c_master|Equal0~0 (
+// Equation(s):
+// \i2c_master|Equal0~0_combout  = (!\i2c_master|timer [1] & (!\i2c_master|timer [8] & (!\i2c_master|timer [2] & !\i2c_master|timer [3])))
+
+	.dataa(\i2c_master|timer [1]),
+	.datab(\i2c_master|timer [8]),
+	.datac(\i2c_master|timer [2]),
+	.datad(\i2c_master|timer [3]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal0~0 .lut_mask = 16'h0001;
+defparam \i2c_master|Equal0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N18
+cycloneive_lcell_comb \i2c_master|always0~1 (
+// Equation(s):
+// \i2c_master|always0~1_combout  = (!\i2c_master|step [0]) # (!\i2c_master|step [1])
+
+	.dataa(gnd),
+	.datab(\i2c_master|step [1]),
+	.datac(gnd),
+	.datad(\i2c_master|step [0]),
+	.cin(gnd),
+	.combout(\i2c_master|always0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|always0~1 .lut_mask = 16'h33FF;
+defparam \i2c_master|always0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X48_Y22_N12
+cycloneive_lcell_comb \i2c_master|always0~2 (
+// Equation(s):
+// \i2c_master|always0~2_combout  = (\i2c_master|step [5]) # ((\i2c_master|always0~0_combout ) # ((\i2c_master|always0~1_combout  & \i2c_master|Equal5~0_combout )))
+
+	.dataa(\i2c_master|step [5]),
+	.datab(\i2c_master|always0~1_combout ),
+	.datac(\i2c_master|always0~0_combout ),
+	.datad(\i2c_master|Equal5~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|always0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|always0~2 .lut_mask = 16'hFEFA;
+defparam \i2c_master|always0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N22
+cycloneive_lcell_comb \i2c_master|Equal0~1 (
+// Equation(s):
+// \i2c_master|Equal0~1_combout  = (!\i2c_master|timer [4] & (!\i2c_master|timer [5] & (!\i2c_master|timer [0] & !\i2c_master|timer [6])))
+
+	.dataa(\i2c_master|timer [4]),
+	.datab(\i2c_master|timer [5]),
+	.datac(\i2c_master|timer [0]),
+	.datad(\i2c_master|timer [6]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal0~1 .lut_mask = 16'h0001;
+defparam \i2c_master|Equal0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N10
+cycloneive_lcell_comb \i2c_master|shift_reg~1 (
+// Equation(s):
+// \i2c_master|shift_reg~1_combout  = (\i2c_master|Equal0~0_combout  & (!\i2c_master|always0~2_combout  & (\i2c_master|Equal0~1_combout  & !\i2c_master|timer [7])))
+
+	.dataa(\i2c_master|Equal0~0_combout ),
+	.datab(\i2c_master|always0~2_combout ),
+	.datac(\i2c_master|Equal0~1_combout ),
+	.datad(\i2c_master|timer [7]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~1 .lut_mask = 16'h0020;
+defparam \i2c_master|shift_reg~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N6
+cycloneive_lcell_comb \i2c_master|shift_reg~29 (
+// Equation(s):
+// \i2c_master|shift_reg~29_combout  = (\i2c_master|always0~3_combout ) # ((\i2c_master|shift_reg [0] & ((!\i2c_master|shift_reg~1_combout ) # (!\i2c_master|shift_reg~0_combout ))))
+
+	.dataa(\i2c_master|always0~3_combout ),
+	.datab(\i2c_master|shift_reg~0_combout ),
+	.datac(\i2c_master|shift_reg [0]),
+	.datad(\i2c_master|shift_reg~1_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~29_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~29 .lut_mask = 16'hBAFA;
+defparam \i2c_master|shift_reg~29 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X51_Y18_N7
+dffeas \i2c_master|shift_reg[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~29_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\rst_n~input_o ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[0] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N10
+cycloneive_lcell_comb \i2c_master|shift_reg~28 (
+// Equation(s):
+// \i2c_master|shift_reg~28_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & ((\i2c_master|shift_reg [0]))) # (!\i2c_master|busy~q  & (reg_data[0])))) # (!\i2c_start~q  & (((\i2c_master|shift_reg [0]))))
+
+	.dataa(reg_data[0]),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [0]),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~28_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~28 .lut_mask = 16'hF0B8;
+defparam \i2c_master|shift_reg~28 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N4
+cycloneive_lcell_comb \i2c_master|shift_reg[26]~3 (
+// Equation(s):
+// \i2c_master|shift_reg[26]~3_combout  = (\rst_n~input_o  & ((\i2c_master|always0~3_combout ) # ((\i2c_master|shift_reg~1_combout  & \i2c_master|shift_reg~0_combout ))))
+
+	.dataa(\i2c_master|shift_reg~1_combout ),
+	.datab(\i2c_master|shift_reg~0_combout ),
+	.datac(\i2c_master|always0~3_combout ),
+	.datad(\rst_n~input_o ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg[26]~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg[26]~3 .lut_mask = 16'hF800;
+defparam \i2c_master|shift_reg[26]~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N11
+dffeas \i2c_master|shift_reg[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~28_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[1] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N8
+cycloneive_lcell_comb \WideOr10~0 (
+// Equation(s):
+// \WideOr10~0_combout  = (rom_index[1] & (((!rom_index[2]) # (!rom_index[0])))) # (!rom_index[1] & ((rom_index[3]) # ((rom_index[2]))))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[0]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr10~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr10~0 .lut_mask = 16'h3FFA;
+defparam \WideOr10~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N28
+cycloneive_lcell_comb \WideOr10~1 (
+// Equation(s):
+// \WideOr10~1_combout  = (rom_index[4] & (((rom_index[0] & \Decoder1~0_combout )))) # (!rom_index[4] & (((rom_index[0] & \Decoder1~0_combout )) # (!\WideOr10~0_combout )))
+
+	.dataa(rom_index[4]),
+	.datab(\WideOr10~0_combout ),
+	.datac(rom_index[0]),
+	.datad(\Decoder1~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr10~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr10~1 .lut_mask = 16'hF111;
+defparam \WideOr10~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N29
+dffeas \reg_data[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr10~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[1] .is_wysiwyg = "true";
+defparam \reg_data[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N6
+cycloneive_lcell_comb \i2c_master|shift_reg~27 (
+// Equation(s):
+// \i2c_master|shift_reg~27_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & (\i2c_master|shift_reg [1])) # (!\i2c_master|busy~q  & ((reg_data[1]))))) # (!\i2c_start~q  & (\i2c_master|shift_reg [1]))
+
+	.dataa(\i2c_master|shift_reg [1]),
+	.datab(reg_data[1]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~27_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~27 .lut_mask = 16'hAACA;
+defparam \i2c_master|shift_reg~27 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N7
+dffeas \i2c_master|shift_reg[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~27_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[2] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N0
+cycloneive_lcell_comb \reg_data~2 (
+// Equation(s):
+// \reg_data~2_combout  = (!rom_index[3] & (!rom_index[1] & (rom_index[4] $ (!rom_index[2]))))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[1]),
+	.datac(rom_index[4]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\reg_data~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \reg_data~2 .lut_mask = 16'h1001;
+defparam \reg_data~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N1
+dffeas \reg_data[2] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\reg_data~2_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[2] .is_wysiwyg = "true";
+defparam \reg_data[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N12
+cycloneive_lcell_comb \i2c_master|shift_reg~26 (
+// Equation(s):
+// \i2c_master|shift_reg~26_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & (\i2c_master|shift_reg [2])) # (!\i2c_master|busy~q  & ((reg_data[2]))))) # (!\i2c_start~q  & (\i2c_master|shift_reg [2]))
+
+	.dataa(\i2c_master|shift_reg [2]),
+	.datab(reg_data[2]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~26_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~26 .lut_mask = 16'hAACA;
+defparam \i2c_master|shift_reg~26 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N13
+dffeas \i2c_master|shift_reg[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~26_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[3] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N10
+cycloneive_lcell_comb \i2c_master|shift_reg~25 (
+// Equation(s):
+// \i2c_master|shift_reg~25_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & ((\i2c_master|shift_reg [3]))) # (!\i2c_master|busy~q  & (reg_data[3])))) # (!\i2c_start~q  & (((\i2c_master|shift_reg [3]))))
+
+	.dataa(reg_data[3]),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [3]),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~25_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~25 .lut_mask = 16'hF0B8;
+defparam \i2c_master|shift_reg~25 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N11
+dffeas \i2c_master|shift_reg[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~25_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[4] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N2
+cycloneive_lcell_comb \reg_data~0 (
+// Equation(s):
+// \reg_data~0_combout  = (rom_index[1]) # ((rom_index[0] & ((!rom_index[2]) # (!rom_index[4]))) # (!rom_index[0] & ((rom_index[4]) # (rom_index[2]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\reg_data~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \reg_data~0 .lut_mask = 16'hF7FE;
+defparam \reg_data~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N28
+cycloneive_lcell_comb \reg_data~1 (
+// Equation(s):
+// \reg_data~1_combout  = (!\reg_data~0_combout  & !rom_index[3])
+
+	.dataa(gnd),
+	.datab(\reg_data~0_combout ),
+	.datac(gnd),
+	.datad(rom_index[3]),
+	.cin(gnd),
+	.combout(\reg_data~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \reg_data~1 .lut_mask = 16'h0033;
+defparam \reg_data~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N29
+dffeas \reg_data[4] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\reg_data~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[4] .is_wysiwyg = "true";
+defparam \reg_data[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N14
+cycloneive_lcell_comb \i2c_master|shift_reg~24 (
+// Equation(s):
+// \i2c_master|shift_reg~24_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & (\i2c_master|shift_reg [4])) # (!\i2c_master|busy~q  & ((reg_data[4]))))) # (!\i2c_start~q  & (\i2c_master|shift_reg [4]))
+
+	.dataa(\i2c_master|shift_reg [4]),
+	.datab(reg_data[4]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~24_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~24 .lut_mask = 16'hAACA;
+defparam \i2c_master|shift_reg~24 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N15
+dffeas \i2c_master|shift_reg[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~24_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[5] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N16
+cycloneive_lcell_comb \WideOr8~0 (
+// Equation(s):
+// \WideOr8~0_combout  = (rom_index[1]) # ((rom_index[4] & ((!rom_index[2]))) # (!rom_index[4] & ((rom_index[0]) # (rom_index[2]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr8~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr8~0 .lut_mask = 16'hF3FE;
+defparam \WideOr8~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N0
+cycloneive_lcell_comb \WideOr8~1 (
+// Equation(s):
+// \WideOr8~1_combout  = (!rom_index[3] & !\WideOr8~0_combout )
+
+	.dataa(rom_index[3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\WideOr8~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr8~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr8~1 .lut_mask = 16'h0055;
+defparam \WideOr8~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N1
+dffeas \reg_data[5] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr8~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[5] .is_wysiwyg = "true";
+defparam \reg_data[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N2
+cycloneive_lcell_comb \i2c_master|shift_reg~23 (
+// Equation(s):
+// \i2c_master|shift_reg~23_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [5])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & ((reg_data[5]))) # (!\i2c_start~q  & (\i2c_master|shift_reg [5]))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [5]),
+	.datad(reg_data[5]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~23_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~23 .lut_mask = 16'hF4B0;
+defparam \i2c_master|shift_reg~23 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N3
+dffeas \i2c_master|shift_reg[6] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~23_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[6] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N30
+cycloneive_lcell_comb \i2c_master|shift_reg~22 (
+// Equation(s):
+// \i2c_master|shift_reg~22_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & ((\i2c_master|shift_reg [6]))) # (!\i2c_master|busy~q  & (reg_data[6])))) # (!\i2c_start~q  & (((\i2c_master|shift_reg [6]))))
+
+	.dataa(reg_data[6]),
+	.datab(\i2c_master|shift_reg [6]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~22_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~22 .lut_mask = 16'hCCAC;
+defparam \i2c_master|shift_reg~22 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N31
+dffeas \i2c_master|shift_reg[7] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~22_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[7] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N4
+cycloneive_lcell_comb \WideOr6~0 (
+// Equation(s):
+// \WideOr6~0_combout  = (rom_index[4] & (((rom_index[1]) # (!rom_index[2])))) # (!rom_index[4] & ((rom_index[2]) # ((rom_index[0] & !rom_index[1]))))
+
+	.dataa(rom_index[0]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr6~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr6~0 .lut_mask = 16'hF3CE;
+defparam \WideOr6~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N16
+cycloneive_lcell_comb \WideOr6~1 (
+// Equation(s):
+// \WideOr6~1_combout  = (!rom_index[3] & !\WideOr6~0_combout )
+
+	.dataa(rom_index[3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\WideOr6~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr6~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr6~1 .lut_mask = 16'h0055;
+defparam \WideOr6~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N17
+dffeas \reg_data[7] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr6~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_data[7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_data[7] .is_wysiwyg = "true";
+defparam \reg_data[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N4
+cycloneive_lcell_comb \i2c_master|shift_reg~21 (
+// Equation(s):
+// \i2c_master|shift_reg~21_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [7])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & ((reg_data[7]))) # (!\i2c_start~q  & (\i2c_master|shift_reg [7]))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [7]),
+	.datad(reg_data[7]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~21_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~21 .lut_mask = 16'hF4B0;
+defparam \i2c_master|shift_reg~21 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N5
+dffeas \i2c_master|shift_reg[8] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~21_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [8]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[8] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[8] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N18
+cycloneive_lcell_comb \i2c_master|shift_reg~20 (
+// Equation(s):
+// \i2c_master|shift_reg~20_combout  = (\i2c_master|shift_reg [8]) # ((\i2c_start~q  & !\i2c_master|busy~q ))
+
+	.dataa(gnd),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [8]),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~20_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~20 .lut_mask = 16'hF0FC;
+defparam \i2c_master|shift_reg~20 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N19
+dffeas \i2c_master|shift_reg[9] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~20_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [9]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[9] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[9] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N18
+cycloneive_lcell_comb \WideOr5~0 (
+// Equation(s):
+// \WideOr5~0_combout  = (rom_index[3]) # ((rom_index[1] & rom_index[2]))
+
+	.dataa(rom_index[1]),
+	.datab(gnd),
+	.datac(rom_index[3]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr5~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr5~0 .lut_mask = 16'hFAF0;
+defparam \WideOr5~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X47_Y25_N16
+cycloneive_lcell_comb \WideOr5~1 (
+// Equation(s):
+// \WideOr5~1_combout  = (rom_index[4] & (!\WideOr5~0_combout  & ((rom_index[2]) # (rom_index[0])))) # (!rom_index[4] & (rom_index[0] $ (((!rom_index[2] & !\WideOr5~0_combout )))))
+
+	.dataa(rom_index[4]),
+	.datab(rom_index[2]),
+	.datac(rom_index[0]),
+	.datad(\WideOr5~0_combout ),
+	.cin(gnd),
+	.combout(\WideOr5~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr5~1 .lut_mask = 16'h50E9;
+defparam \WideOr5~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X47_Y25_N17
+dffeas \reg_addr[0] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr5~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[0] .is_wysiwyg = "true";
+defparam \reg_addr[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N8
+cycloneive_lcell_comb \i2c_master|shift_reg~19 (
+// Equation(s):
+// \i2c_master|shift_reg~19_combout  = (\i2c_master|busy~q  & (\i2c_master|shift_reg [9])) # (!\i2c_master|busy~q  & ((\i2c_start~q  & ((reg_addr[0]))) # (!\i2c_start~q  & (\i2c_master|shift_reg [9]))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_master|shift_reg [9]),
+	.datac(reg_addr[0]),
+	.datad(\i2c_start~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~19_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~19 .lut_mask = 16'hD8CC;
+defparam \i2c_master|shift_reg~19 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N9
+dffeas \i2c_master|shift_reg[10] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~19_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [10]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[10] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[10] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N18
+cycloneive_lcell_comb \WideOr4~0 (
+// Equation(s):
+// \WideOr4~0_combout  = (rom_index[0] & (!rom_index[4] & !rom_index[2])) # (!rom_index[0] & (rom_index[4] & rom_index[2]))
+
+	.dataa(rom_index[0]),
+	.datab(gnd),
+	.datac(rom_index[4]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr4~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr4~0 .lut_mask = 16'h500A;
+defparam \WideOr4~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N24
+cycloneive_lcell_comb \WideOr4~1 (
+// Equation(s):
+// \WideOr4~1_combout  = (rom_index[4] & (!\WideOr4~0_combout  & (!rom_index[1] & !rom_index[3]))) # (!rom_index[4] & (rom_index[1] $ (((rom_index[3]) # (!\WideOr4~0_combout )))))
+
+	.dataa(rom_index[4]),
+	.datab(\WideOr4~0_combout ),
+	.datac(rom_index[1]),
+	.datad(rom_index[3]),
+	.cin(gnd),
+	.combout(\WideOr4~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr4~1 .lut_mask = 16'h0543;
+defparam \WideOr4~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N25
+dffeas \reg_addr[1] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr4~1_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[1] .is_wysiwyg = "true";
+defparam \reg_addr[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N22
+cycloneive_lcell_comb \i2c_master|shift_reg~18 (
+// Equation(s):
+// \i2c_master|shift_reg~18_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [10])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & ((reg_addr[1]))) # (!\i2c_start~q  & (\i2c_master|shift_reg [10]))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [10]),
+	.datad(reg_addr[1]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~18_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~18 .lut_mask = 16'hF4B0;
+defparam \i2c_master|shift_reg~18 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N23
+dffeas \i2c_master|shift_reg[11] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~18_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [11]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[11] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[11] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N20
+cycloneive_lcell_comb \i2c_master|shift_reg~17 (
+// Equation(s):
+// \i2c_master|shift_reg~17_combout  = (\i2c_start~q  & ((\i2c_master|busy~q  & ((\i2c_master|shift_reg [11]))) # (!\i2c_master|busy~q  & (reg_addr[2])))) # (!\i2c_start~q  & (((\i2c_master|shift_reg [11]))))
+
+	.dataa(reg_addr[2]),
+	.datab(\i2c_start~q ),
+	.datac(\i2c_master|shift_reg [11]),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~17_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~17 .lut_mask = 16'hF0B8;
+defparam \i2c_master|shift_reg~17 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N21
+dffeas \i2c_master|shift_reg[12] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~17_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [12]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[12] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[12] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X46_Y26_N22
+cycloneive_lcell_comb \WideOr2~0 (
+// Equation(s):
+// \WideOr2~0_combout  = (rom_index[2] & (((!rom_index[4])))) # (!rom_index[2] & (!rom_index[1] & (rom_index[3] $ (rom_index[4]))))
+
+	.dataa(rom_index[3]),
+	.datab(rom_index[4]),
+	.datac(rom_index[1]),
+	.datad(rom_index[2]),
+	.cin(gnd),
+	.combout(\WideOr2~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \WideOr2~0 .lut_mask = 16'h3306;
+defparam \WideOr2~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X46_Y26_N23
+dffeas \reg_addr[3] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\WideOr2~0_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\reg_addr[7]~0_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(reg_addr[3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \reg_addr[3] .is_wysiwyg = "true";
+defparam \reg_addr[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X45_Y23_N26
+cycloneive_lcell_comb \i2c_master|shift_reg~16 (
+// Equation(s):
+// \i2c_master|shift_reg~16_combout  = (\i2c_master|busy~q  & (\i2c_master|shift_reg [12])) # (!\i2c_master|busy~q  & ((\i2c_start~q  & ((reg_addr[3]))) # (!\i2c_start~q  & (\i2c_master|shift_reg [12]))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_master|shift_reg [12]),
+	.datac(reg_addr[3]),
+	.datad(\i2c_start~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~16_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~16 .lut_mask = 16'hD8CC;
+defparam \i2c_master|shift_reg~16 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X45_Y23_N27
+dffeas \i2c_master|shift_reg[13] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~16_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [13]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[13] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[13] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N16
+cycloneive_lcell_comb \i2c_master|shift_reg~15 (
+// Equation(s):
+// \i2c_master|shift_reg~15_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [13])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & (reg_addr[4])) # (!\i2c_start~q  & ((\i2c_master|shift_reg [13])))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_start~q ),
+	.datac(reg_addr[4]),
+	.datad(\i2c_master|shift_reg [13]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~15_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~15 .lut_mask = 16'hFB40;
+defparam \i2c_master|shift_reg~15 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N17
+dffeas \i2c_master|shift_reg[14] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~15_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [14]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[14] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[14] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N30
+cycloneive_lcell_comb \i2c_master|shift_reg~14 (
+// Equation(s):
+// \i2c_master|shift_reg~14_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [14])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & (reg_addr[5])) # (!\i2c_start~q  & ((\i2c_master|shift_reg [14])))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(reg_addr[5]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|shift_reg [14]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~14_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~14 .lut_mask = 16'hEF40;
+defparam \i2c_master|shift_reg~14 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N31
+dffeas \i2c_master|shift_reg[15] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~14_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [15]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[15] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[15] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N28
+cycloneive_lcell_comb \i2c_master|shift_reg~13 (
+// Equation(s):
+// \i2c_master|shift_reg~13_combout  = (\i2c_master|shift_reg [15] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(\i2c_master|shift_reg [15]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~13_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~13 .lut_mask = 16'hAA0A;
+defparam \i2c_master|shift_reg~13 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N29
+dffeas \i2c_master|shift_reg[16] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~13_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [16]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[16] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[16] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N18
+cycloneive_lcell_comb \i2c_master|shift_reg~12 (
+// Equation(s):
+// \i2c_master|shift_reg~12_combout  = (\i2c_master|busy~q  & (((\i2c_master|shift_reg [16])))) # (!\i2c_master|busy~q  & ((\i2c_start~q  & (reg_addr[7])) # (!\i2c_start~q  & ((\i2c_master|shift_reg [16])))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(reg_addr[7]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|shift_reg [16]),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~12_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~12 .lut_mask = 16'hEF40;
+defparam \i2c_master|shift_reg~12 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N19
+dffeas \i2c_master|shift_reg[17] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~12_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [17]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[17] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[17] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N0
+cycloneive_lcell_comb \i2c_master|shift_reg~11 (
+// Equation(s):
+// \i2c_master|shift_reg~11_combout  = (\i2c_master|shift_reg [17]) # ((\i2c_start~q  & !\i2c_master|busy~q ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|shift_reg [17]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~11_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~11 .lut_mask = 16'hCCFC;
+defparam \i2c_master|shift_reg~11 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N1
+dffeas \i2c_master|shift_reg[18] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~11_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [18]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[18] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[18] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N22
+cycloneive_lcell_comb \i2c_master|shift_reg~10 (
+// Equation(s):
+// \i2c_master|shift_reg~10_combout  = (\i2c_master|shift_reg [18] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(gnd),
+	.datab(\i2c_master|shift_reg [18]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~10 .lut_mask = 16'hCC0C;
+defparam \i2c_master|shift_reg~10 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N23
+dffeas \i2c_master|shift_reg[19] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~10_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [19]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[19] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[19] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N20
+cycloneive_lcell_comb \i2c_master|shift_reg~9 (
+// Equation(s):
+// \i2c_master|shift_reg~9_combout  = (\i2c_master|shift_reg [19] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(\i2c_master|shift_reg [19]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~9_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~9 .lut_mask = 16'hAA0A;
+defparam \i2c_master|shift_reg~9 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N21
+dffeas \i2c_master|shift_reg[20] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~9_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [20]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[20] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[20] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N26
+cycloneive_lcell_comb \i2c_master|shift_reg~8 (
+// Equation(s):
+// \i2c_master|shift_reg~8_combout  = (\i2c_master|shift_reg [20] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(gnd),
+	.datab(\i2c_master|shift_reg [20]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~8_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~8 .lut_mask = 16'hCC0C;
+defparam \i2c_master|shift_reg~8 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N27
+dffeas \i2c_master|shift_reg[21] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~8_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [21]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[21] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[21] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N24
+cycloneive_lcell_comb \i2c_master|shift_reg~7 (
+// Equation(s):
+// \i2c_master|shift_reg~7_combout  = (\i2c_master|shift_reg [21] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(\i2c_master|shift_reg [21]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~7 .lut_mask = 16'hAA0A;
+defparam \i2c_master|shift_reg~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N25
+dffeas \i2c_master|shift_reg[22] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~7_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [22]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[22] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[22] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N6
+cycloneive_lcell_comb \i2c_master|shift_reg~6 (
+// Equation(s):
+// \i2c_master|shift_reg~6_combout  = (\i2c_master|shift_reg [22] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(gnd),
+	.datab(\i2c_master|shift_reg [22]),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~6 .lut_mask = 16'hCC0C;
+defparam \i2c_master|shift_reg~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N7
+dffeas \i2c_master|shift_reg[23] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~6_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [23]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[23] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[23] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N12
+cycloneive_lcell_comb \i2c_master|shift_reg~5 (
+// Equation(s):
+// \i2c_master|shift_reg~5_combout  = (\i2c_master|shift_reg [23] & ((\i2c_master|busy~q ) # (!\i2c_start~q )))
+
+	.dataa(\i2c_master|shift_reg [23]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~5 .lut_mask = 16'hAA0A;
+defparam \i2c_master|shift_reg~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N13
+dffeas \i2c_master|shift_reg[24] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~5_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [24]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[24] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[24] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N10
+cycloneive_lcell_comb \i2c_master|shift_reg~4 (
+// Equation(s):
+// \i2c_master|shift_reg~4_combout  = (\i2c_master|shift_reg [24]) # ((\i2c_start~q  & !\i2c_master|busy~q ))
+
+	.dataa(\i2c_master|shift_reg [24]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~4 .lut_mask = 16'hAAFA;
+defparam \i2c_master|shift_reg~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N11
+dffeas \i2c_master|shift_reg[25] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~4_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [25]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[25] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[25] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X50_Y22_N8
+cycloneive_lcell_comb \i2c_master|shift_reg~2 (
+// Equation(s):
+// \i2c_master|shift_reg~2_combout  = (\i2c_master|shift_reg [25]) # ((\i2c_start~q  & !\i2c_master|busy~q ))
+
+	.dataa(\i2c_master|shift_reg [25]),
+	.datab(gnd),
+	.datac(\i2c_start~q ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|shift_reg~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|shift_reg~2 .lut_mask = 16'hAAFA;
+defparam \i2c_master|shift_reg~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X50_Y22_N9
+dffeas \i2c_master|shift_reg[26] (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|shift_reg~2_combout ),
+	.asdata(vcc),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(\i2c_master|shift_reg[26]~3_combout ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|shift_reg [26]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|shift_reg[26] .is_wysiwyg = "true";
+defparam \i2c_master|shift_reg[26] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N28
+cycloneive_lcell_comb \i2c_master|sda_out~1 (
+// Equation(s):
+// \i2c_master|sda_out~1_combout  = (\i2c_master|always0~2_combout  & ((\i2c_master|step [0]) # ((\i2c_master|step [5]) # (!\i2c_master|always0~0_combout ))))
+
+	.dataa(\i2c_master|step [0]),
+	.datab(\i2c_master|always0~0_combout ),
+	.datac(\i2c_master|always0~2_combout ),
+	.datad(\i2c_master|step [5]),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~1 .lut_mask = 16'hF0B0;
+defparam \i2c_master|sda_out~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N22
+cycloneive_lcell_comb \i2c_master|sda_out~2 (
+// Equation(s):
+// \i2c_master|sda_out~2_combout  = (\i2c_master|shift_reg [26] & ((\i2c_master|shift_reg~1_combout ) # ((\i2c_master|sda_out~1_combout  & !\i2c_master|sda_out~0_combout )))) # (!\i2c_master|shift_reg [26] & (\i2c_master|sda_out~1_combout  & 
+// (!\i2c_master|sda_out~0_combout )))
+
+	.dataa(\i2c_master|shift_reg [26]),
+	.datab(\i2c_master|sda_out~1_combout ),
+	.datac(\i2c_master|sda_out~0_combout ),
+	.datad(\i2c_master|shift_reg~1_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~2 .lut_mask = 16'hAE0C;
+defparam \i2c_master|sda_out~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N8
+cycloneive_lcell_comb \i2c_master|sda_out~3 (
+// Equation(s):
+// \i2c_master|sda_out~3_combout  = (\i2c_master|Equal0~0_combout  & (!\i2c_master|timer [7] & (\i2c_master|Equal0~1_combout  & !\i2c_master|sda_out~1_combout )))
+
+	.dataa(\i2c_master|Equal0~0_combout ),
+	.datab(\i2c_master|timer [7]),
+	.datac(\i2c_master|Equal0~1_combout ),
+	.datad(\i2c_master|sda_out~1_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~3 .lut_mask = 16'h0020;
+defparam \i2c_master|sda_out~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N26
+cycloneive_lcell_comb \i2c_master|sda_out~4 (
+// Equation(s):
+// \i2c_master|sda_out~4_combout  = (\i2c_master|busy~q  & (!\i2c_master|Equal6~0_combout  & ((\i2c_master|Equal5~1_combout ) # (\i2c_master|sda_out~3_combout ))))
+
+	.dataa(\i2c_master|busy~q ),
+	.datab(\i2c_master|Equal5~1_combout ),
+	.datac(\i2c_master|sda_out~3_combout ),
+	.datad(\i2c_master|Equal6~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~4 .lut_mask = 16'h00A8;
+defparam \i2c_master|sda_out~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N16
+cycloneive_lcell_comb \i2c_master|sda_out~5 (
+// Equation(s):
+// \i2c_master|sda_out~5_combout  = (\i2c_master|sda_out~2_combout  & (!\i2c_master|shift_reg~0_combout  & ((\i2c_master|sda_out~4_combout ) # (\i2c_master|sda_out~q )))) # (!\i2c_master|sda_out~2_combout  & ((\i2c_master|sda_out~4_combout ) # 
+// ((\i2c_master|sda_out~q ))))
+
+	.dataa(\i2c_master|sda_out~2_combout ),
+	.datab(\i2c_master|sda_out~4_combout ),
+	.datac(\i2c_master|sda_out~q ),
+	.datad(\i2c_master|shift_reg~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|sda_out~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|sda_out~5 .lut_mask = 16'h54FC;
+defparam \i2c_master|sda_out~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X51_Y18_N17
+dffeas \i2c_master|sda_out (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|sda_out~5_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|sda_out~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|sda_out .is_wysiwyg = "true";
+defparam \i2c_master|sda_out .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N12
+cycloneive_lcell_comb \i2c_master|scl~0 (
+// Equation(s):
+// \i2c_master|scl~0_combout  = (!\i2c_master|scl~q  & ((\i2c_master|Equal5~1_combout ) # (!\i2c_master|busy~q )))
+
+	.dataa(gnd),
+	.datab(\i2c_master|scl~q ),
+	.datac(\i2c_master|Equal5~1_combout ),
+	.datad(\i2c_master|busy~q ),
+	.cin(gnd),
+	.combout(\i2c_master|scl~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|scl~0 .lut_mask = 16'h3033;
+defparam \i2c_master|scl~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N26
+cycloneive_lcell_comb \i2c_master|Equal3~0 (
+// Equation(s):
+// \i2c_master|Equal3~0_combout  = (!\i2c_master|timer [2] & (\i2c_master|timer [0] & \i2c_master|LessThan0~0_combout ))
+
+	.dataa(gnd),
+	.datab(\i2c_master|timer [2]),
+	.datac(\i2c_master|timer [0]),
+	.datad(\i2c_master|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|Equal3~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal3~0 .lut_mask = 16'h3000;
+defparam \i2c_master|Equal3~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X49_Y23_N30
+cycloneive_lcell_comb \i2c_master|scl~1 (
+// Equation(s):
+// \i2c_master|scl~1_combout  = (\i2c_master|timer [1] & (\i2c_master|timer [8] & (\i2c_master|Equal3~0_combout  & !\i2c_master|timer [3])))
+
+	.dataa(\i2c_master|timer [1]),
+	.datab(\i2c_master|timer [8]),
+	.datac(\i2c_master|Equal3~0_combout ),
+	.datad(\i2c_master|timer [3]),
+	.cin(gnd),
+	.combout(\i2c_master|scl~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|scl~1 .lut_mask = 16'h0080;
+defparam \i2c_master|scl~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N18
+cycloneive_lcell_comb \i2c_master|Equal2~0 (
+// Equation(s):
+// \i2c_master|Equal2~0_combout  = ((\i2c_master|step [0]) # (\i2c_master|step [5])) # (!\i2c_master|always0~0_combout )
+
+	.dataa(gnd),
+	.datab(\i2c_master|always0~0_combout ),
+	.datac(\i2c_master|step [0]),
+	.datad(\i2c_master|step [5]),
+	.cin(gnd),
+	.combout(\i2c_master|Equal2~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|Equal2~0 .lut_mask = 16'hFFF3;
+defparam \i2c_master|Equal2~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N20
+cycloneive_lcell_comb \i2c_master|scl~3 (
+// Equation(s):
+// \i2c_master|scl~3_combout  = (\i2c_master|Equal3~2_combout  & ((\i2c_master|always0~2_combout  & ((!\i2c_master|Equal2~0_combout ))) # (!\i2c_master|always0~2_combout  & (!\i2c_master|scl~1_combout ))))
+
+	.dataa(\i2c_master|Equal3~2_combout ),
+	.datab(\i2c_master|always0~2_combout ),
+	.datac(\i2c_master|scl~1_combout ),
+	.datad(\i2c_master|Equal2~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|scl~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|scl~3 .lut_mask = 16'h028A;
+defparam \i2c_master|scl~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N14
+cycloneive_lcell_comb \i2c_master|scl~2 (
+// Equation(s):
+// \i2c_master|scl~2_combout  = (!\i2c_master|scl~q  & (!\i2c_master|Equal6~0_combout  & ((\i2c_master|always0~2_combout ) # (!\i2c_master|scl~1_combout ))))
+
+	.dataa(\i2c_master|scl~q ),
+	.datab(\i2c_master|always0~2_combout ),
+	.datac(\i2c_master|scl~1_combout ),
+	.datad(\i2c_master|Equal6~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|scl~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|scl~2 .lut_mask = 16'h0045;
+defparam \i2c_master|scl~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X51_Y18_N24
+cycloneive_lcell_comb \i2c_master|scl~4 (
+// Equation(s):
+// \i2c_master|scl~4_combout  = (!\i2c_master|scl~0_combout  & (!\i2c_master|scl~2_combout  & ((!\i2c_master|shift_reg~0_combout ) # (!\i2c_master|scl~3_combout ))))
+
+	.dataa(\i2c_master|scl~0_combout ),
+	.datab(\i2c_master|scl~3_combout ),
+	.datac(\i2c_master|scl~2_combout ),
+	.datad(\i2c_master|shift_reg~0_combout ),
+	.cin(gnd),
+	.combout(\i2c_master|scl~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \i2c_master|scl~4 .lut_mask = 16'h0105;
+defparam \i2c_master|scl~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X51_Y18_N25
+dffeas \i2c_master|scl (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\i2c_master|scl~4_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\i2c_master|scl~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \i2c_master|scl .is_wysiwyg = "true";
+defparam \i2c_master|scl .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N2
+cycloneive_lcell_comb \state.STATE_DONE~0 (
+// Equation(s):
+// \state.STATE_DONE~0_combout  = (\Selector28~0_combout  & (!\LessThan2~0_combout  & ((rom_index[4])))) # (!\Selector28~0_combout  & (((\state.STATE_DONE~q ))))
+
+	.dataa(\LessThan2~0_combout ),
+	.datab(\Selector28~0_combout ),
+	.datac(\state.STATE_DONE~q ),
+	.datad(rom_index[4]),
+	.cin(gnd),
+	.combout(\state.STATE_DONE~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \state.STATE_DONE~0 .lut_mask = 16'h7430;
+defparam \state.STATE_DONE~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N3
+dffeas \state.STATE_DONE (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\state.STATE_DONE~0_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\state.STATE_DONE~q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \state.STATE_DONE .is_wysiwyg = "true";
+defparam \state.STATE_DONE .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X44_Y24_N24
+cycloneive_lcell_comb \config_done~0 (
+// Equation(s):
+// \config_done~0_combout  = (\config_done~reg0_q ) # (\state.STATE_DONE~q )
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(\config_done~reg0_q ),
+	.datad(\state.STATE_DONE~q ),
+	.cin(gnd),
+	.combout(\config_done~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \config_done~0 .lut_mask = 16'hFFF0;
+defparam \config_done~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X44_Y24_N25
+dffeas \config_done~reg0 (
+	.clk(\clk_50mhz~inputclkctrl_outclk ),
+	.d(\config_done~0_combout ),
+	.asdata(vcc),
+	.clrn(\rst_n~input_o ),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(gnd),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\config_done~reg0_q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \config_done~reg0 .is_wysiwyg = "true";
+defparam \config_done~reg0 .power_up = "low";
+// synopsys translate_on
+
+// Location: IOIBUF_X11_Y34_N1
+cycloneive_io_ibuf \i2c_sda~input (
+	.i(i2c_sda),
+	.ibar(gnd),
+	.o(\i2c_sda~input_o ));
+// synopsys translate_off
+defparam \i2c_sda~input .bus_hold = "false";
+defparam \i2c_sda~input .simulate_z_as = "z";
+// synopsys translate_on
+
+assign i2c_scl = \i2c_scl~output_o ;
+
+assign config_done = \config_done~output_o ;
+
+assign led_scl = \led_scl~output_o ;
+
+assign led_sda = \led_sda~output_o ;
+
+assign i2c_sda = \i2c_sda~output_o ;
+
+endmodule
+
+module hard_block (
+
+	devpor,
+	devclrn,
+	devoe);
+
+// Design Ports Information
+// ~ALTERA_ASDO_DATA1~	=>  Location: PIN_C1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_FLASH_nCE_nCSO~	=>  Location: PIN_D2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_DCLK~	=>  Location: PIN_H1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_DATA0~	=>  Location: PIN_H2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_nCEO~	=>  Location: PIN_F16,	 I/O Standard: 2.5 V,	 Current Strength: 8mA
+
+input 	devpor;
+input 	devclrn;
+input 	devoe;
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+wire \~ALTERA_ASDO_DATA1~~padout ;
+wire \~ALTERA_FLASH_nCE_nCSO~~padout ;
+wire \~ALTERA_DATA0~~padout ;
+wire \~ALTERA_ASDO_DATA1~~ibuf_o ;
+wire \~ALTERA_FLASH_nCE_nCSO~~ibuf_o ;
+wire \~ALTERA_DATA0~~ibuf_o ;
+
+
+endmodule

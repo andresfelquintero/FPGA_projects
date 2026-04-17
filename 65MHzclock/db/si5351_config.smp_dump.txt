@@ -1,0 +1,8 @@
+
+State Machine - |si5351_config|state
+Name state.STATE_SEND state.STATE_LOAD state.STATE_WAIT state.STATE_INIT state.STATE_DONE 
+state.STATE_INIT 0 0 0 0 0 
+state.STATE_WAIT 0 0 1 1 0 
+state.STATE_LOAD 0 1 0 1 0 
+state.STATE_SEND 1 0 0 1 0 
+state.STATE_DONE 0 0 0 1 1 

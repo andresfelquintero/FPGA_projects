@@ -1,0 +1,100 @@
+================================================================================
+QUICK SETUP GUIDE - LED Controller for DE0-nano
+================================================================================
+
+STEP 1: EXTRACT FILES
+---------------------
+Extract all files to a folder on your computer, for example:
+  C:\FPGA_Projects\led_controller\
+
+All 8 files should be in the SAME folder:
+  - led_controller.qpf
+  - led_controller.qsf
+  - led_controller.sdc
+  - led_controller_top.vhd
+  - pwm_dimmer.vhd
+  - pattern_generator.vhd
+  - button_controller.vhd
+  - README.txt
+
+
+STEP 2: OPEN QUARTUS PROJECT
+----------------------------
+1. Launch Quartus Prime
+2. Click: File -> Open Project...
+3. Browse to the folder where you extracted the files
+4. Select the file: led_controller.qpf
+5. Click: Open
+
+IMPORTANT: Only open the .qpf file! Do NOT open .vhd or .qsf directly.
+
+
+STEP 3: VERIFY FILES LOADED
+---------------------------
+In Quartus, look at the "Project Navigator" panel on the left.
+You should see 4 VHDL files listed:
+  - pwm_dimmer.vhd
+  - pattern_generator.vhd
+  - button_controller.vhd
+  - led_controller_top.vhd
+
+If any files are missing or show errors, check that all files are in the 
+same folder.
+
+
+STEP 4: COMPILE
+---------------
+1. Click: Processing -> Start Compilation
+2. Wait for the compilation to complete
+3. You should see "Full Compilation was successful" in the messages
+
+
+STEP 5: PROGRAM FPGA
+--------------------
+1. Connect your DE0-nano board with USB cable
+2. Click: Tools -> Programmer
+3. Click: Hardware Setup...
+4. Select: USB-Blaster
+5. Click: Close
+6. Click: Auto Detect
+7. Right-click on the detected device -> Change File...
+8. Select: output_files/led_controller.sof
+9. Check the "Program/Configure" box
+10. Click: Start
+
+
+STEP 6: TEST
+------------
+- The LEDs should start with a pattern
+- Press KEY0 to change patterns
+- Press KEY1 to adjust brightness
+
+
+IF YOU GET ERRORS:
+------------------
+
+Error: "Can't open file" or "File not found"
+  -> Make sure ALL 8 files are in the same folder
+  -> Do NOT move files to subfolders
+
+Error: "Top-level entity not found"
+  -> Make sure led_controller_top.vhd exists in the folder
+  -> Try: Project -> Revisions -> led_controller -> Set Current
+
+Error: "Compilation failed"
+  -> Check you're using Quartus Prime 20.1 or later
+  -> Try: Project -> Clean Project -> OK, then recompile
+
+Project won't open:
+  -> Make sure you're opening led_controller.qpf (not .qsf)
+  -> Try double-clicking the .qpf file from Windows Explorer
+
+
+CONTACT:
+--------
+If problems persist, check:
+1. Quartus version (Help -> About Quartus Prime)
+2. All files are extracted correctly
+3. No antivirus is blocking Quartus
+
+================================================================================

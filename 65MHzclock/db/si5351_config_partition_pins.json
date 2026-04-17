@@ -1,0 +1,37 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "i2c_scl",
+					"strict" : false
+				},
+				{
+					"name" : "config_done",
+					"strict" : false
+				},
+				{
+					"name" : "led_scl",
+					"strict" : false
+				},
+				{
+					"name" : "led_sda",
+					"strict" : false
+				},
+				{
+					"name" : "i2c_sda",
+					"strict" : false
+				},
+				{
+					"name" : "clk_50mhz",
+					"strict" : false
+				},
+				{
+					"name" : "rst_n",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

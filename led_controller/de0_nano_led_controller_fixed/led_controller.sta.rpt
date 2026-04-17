@@ -1,0 +1,1166 @@
+Timing Analyzer report for led_controller
+Wed Mar 25 16:19:39 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1200mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1200mV 85C Model Setup Summary
+  9. Slow 1200mV 85C Model Hold Summary
+ 10. Slow 1200mV 85C Model Recovery Summary
+ 11. Slow 1200mV 85C Model Removal Summary
+ 12. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1200mV 85C Model Setup: 'clk_50mhz'
+ 14. Slow 1200mV 85C Model Hold: 'clk_50mhz'
+ 15. Slow 1200mV 85C Model Metastability Summary
+ 16. Slow 1200mV 0C Model Fmax Summary
+ 17. Slow 1200mV 0C Model Setup Summary
+ 18. Slow 1200mV 0C Model Hold Summary
+ 19. Slow 1200mV 0C Model Recovery Summary
+ 20. Slow 1200mV 0C Model Removal Summary
+ 21. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 22. Slow 1200mV 0C Model Setup: 'clk_50mhz'
+ 23. Slow 1200mV 0C Model Hold: 'clk_50mhz'
+ 24. Slow 1200mV 0C Model Metastability Summary
+ 25. Fast 1200mV 0C Model Setup Summary
+ 26. Fast 1200mV 0C Model Hold Summary
+ 27. Fast 1200mV 0C Model Recovery Summary
+ 28. Fast 1200mV 0C Model Removal Summary
+ 29. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 30. Fast 1200mV 0C Model Setup: 'clk_50mhz'
+ 31. Fast 1200mV 0C Model Hold: 'clk_50mhz'
+ 32. Fast 1200mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 39. Setup Transfers
+ 40. Hold Transfers
+ 41. Report TCCS
+ 42. Report RSKM
+ 43. Unconstrained Paths Summary
+ 44. Clock Status Summary
+ 45. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; led_controller                                          ;
+; Device Family         ; Cyclone IV E                                            ;
+; Device Name           ; EP4CE22F17C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.08        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   2.6%      ;
+;     Processors 3-8         ;   1.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------+
+; SDC File List                                          ;
++--------------------+--------+--------------------------+
+; SDC File Path      ; Status ; Read at                  ;
++--------------------+--------+--------------------------+
+; led_controller.sdc ; OK     ; Wed Mar 25 16:19:39 2026 ;
++--------------------+--------+--------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets       ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------+
+; clk_50mhz  ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk_50mhz } ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------------+
+
+
++-------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary              ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 64.88 MHz ; 64.88 MHz       ; clk_50mhz  ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++-----------+-------+-----------------+
+; Clock     ; Slack ; End Point TNS   ;
++-----------+-------+-----------------+
+; clk_50mhz ; 4.586 ; 0.000           ;
++-----------+-------+-----------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++-----------+-------+----------------+
+; Clock     ; Slack ; End Point TNS  ;
++-----------+-------+----------------+
+; clk_50mhz ; 0.358 ; 0.000          ;
++-----------+-------+----------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++-----------+-------+-------------------------------+
+; Clock     ; Slack ; End Point TNS                 ;
++-----------+-------+-------------------------------+
+; clk_50mhz ; 9.591 ; 0.000                         ;
++-----------+-------+-------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'clk_50mhz'                                                                                                   ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.586 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.475      ;
+; 4.602 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.455      ;
+; 4.603 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.454      ;
+; 4.603 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.454      ;
+; 4.648 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.409      ;
+; 4.649 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.408      ;
+; 4.649 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.408      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.729 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.066      ; 7.332      ;
+; 4.964 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.093      ;
+; 4.965 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.092      ;
+; 4.965 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 7.092      ;
+; 5.113 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.960      ;
+; 5.113 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.960      ;
+; 5.114 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.959      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.212 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.846      ;
+; 5.219 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.835      ;
+; 5.220 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.834      ;
+; 5.220 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.834      ;
+; 5.221 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.833      ;
+; 5.239 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.821      ;
+; 5.240 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.820      ;
+; 5.240 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.820      ;
+; 5.241 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.819      ;
+; 5.262 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.811      ;
+; 5.262 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.811      ;
+; 5.263 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.810      ;
+; 5.320 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.734      ;
+; 5.321 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.733      ;
+; 5.321 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.733      ;
+; 5.322 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.059      ; 6.732      ;
+; 5.346 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.714      ;
+; 5.347 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.713      ;
+; 5.347 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.713      ;
+; 5.348 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.065      ; 6.712      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.355 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.063      ; 6.703      ;
+; 5.366 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.691      ;
+; 5.366 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.691      ;
+; 5.367 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.690      ;
+; 5.372 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.685      ;
+; 5.375 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.682      ;
+; 5.412 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.645      ;
+; 5.412 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.645      ;
+; 5.413 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.644      ;
+; 5.418 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.639      ;
+; 5.421 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.062      ; 6.636      ;
+; 5.443 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.609      ;
+; 5.444 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.608      ;
+; 5.444 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.608      ;
+; 5.445 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.607      ;
+; 5.453 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.620      ;
+; 5.453 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.620      ;
+; 5.454 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.078      ; 6.619      ;
+; 5.489 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.563      ;
+; 5.490 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 2.057      ; 6.562      ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'clk_50mhz'                                                                                                                                             ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                         ; To Node                                           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.358 ; brightness[3]                                     ; brightness[3]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; brightness[4]                                     ; brightness[4]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; brightness[7]                                     ; brightness[7]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; brightness[5]                                     ; brightness[5]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; button_controller:btn_ctrl|repeat_active[1]       ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|long_press_detected[1] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; pattern_sel_reg[2]                                ; pattern_sel_reg[2]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; direction                                         ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; pattern_sel_reg[1]                                ; pattern_sel_reg[1]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; pattern_sel_reg[0]                                ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; button_controller:btn_ctrl|long_press_detected[0] ; button_controller:btn_ctrl|long_press_detected[0] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; button_controller:btn_ctrl|btn_state[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.577      ;
+; 0.359 ; pattern_generator:pattern_gen|position[0]         ; pattern_generator:pattern_gen|position[0]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.061      ; 0.577      ;
+; 0.373 ; button_controller:btn_ctrl|btn_sync2[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.592      ;
+; 0.375 ; button_controller:btn_ctrl|btn_sync1[0]           ; button_controller:btn_ctrl|btn_sync2[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.594      ;
+; 0.390 ; pattern_generator:pattern_gen|speed_counter[24]   ; pattern_generator:pattern_gen|speed_counter[24]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.609      ;
+; 0.390 ; button_controller:btn_ctrl|press_counter[25]      ; button_controller:btn_ctrl|press_counter[25]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.609      ;
+; 0.397 ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.616      ;
+; 0.398 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.617      ;
+; 0.398 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.617      ;
+; 0.441 ; pattern_generator:pattern_gen|position[3]         ; pattern_generator:pattern_gen|position[3]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.061      ; 0.659      ;
+; 0.516 ; button_controller:btn_ctrl|btn_sync1[1]           ; button_controller:btn_ctrl|btn_sync2[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.735      ;
+; 0.539 ; button_controller:btn_ctrl|btn_prev[0]            ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.758      ;
+; 0.540 ; button_controller:btn_ctrl|btn_prev[0]            ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.759      ;
+; 0.549 ; button_controller:btn_ctrl|repeat_counter[1]      ; button_controller:btn_ctrl|repeat_counter[1]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.768      ;
+; 0.549 ; button_controller:btn_ctrl|repeat_counter[7]      ; button_controller:btn_ctrl|repeat_counter[7]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.768      ;
+; 0.549 ; pattern_generator:pattern_gen|speed_counter[1]    ; pattern_generator:pattern_gen|speed_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.768      ;
+; 0.549 ; button_controller:btn_ctrl|press_counter[3]       ; button_controller:btn_ctrl|press_counter[3]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.768      ;
+; 0.549 ; button_controller:btn_ctrl|debounce_counter[1]    ; button_controller:btn_ctrl|debounce_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.768      ;
+; 0.550 ; button_controller:btn_ctrl|repeat_counter[2]      ; button_controller:btn_ctrl|repeat_counter[2]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.769      ;
+; 0.550 ; pattern_generator:pattern_gen|speed_counter[2]    ; pattern_generator:pattern_gen|speed_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.769      ;
+; 0.550 ; button_controller:btn_ctrl|press_counter[2]       ; button_controller:btn_ctrl|press_counter[2]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.769      ;
+; 0.550 ; button_controller:btn_ctrl|debounce_counter[2]    ; button_controller:btn_ctrl|debounce_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.769      ;
+; 0.551 ; button_controller:btn_ctrl|press_counter[1]       ; button_controller:btn_ctrl|press_counter[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.770      ;
+; 0.552 ; button_controller:btn_ctrl|repeat_counter[3]      ; button_controller:btn_ctrl|repeat_counter[3]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.771      ;
+; 0.552 ; button_controller:btn_ctrl|repeat_counter[5]      ; button_controller:btn_ctrl|repeat_counter[5]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.771      ;
+; 0.552 ; button_controller:btn_ctrl|press_counter[5]       ; button_controller:btn_ctrl|press_counter[5]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.771      ;
+; 0.552 ; button_controller:btn_ctrl|debounce_counter[3]    ; button_controller:btn_ctrl|debounce_counter[3]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.771      ;
+; 0.552 ; button_controller:btn_ctrl|debounce_counter[5]    ; button_controller:btn_ctrl|debounce_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.771      ;
+; 0.554 ; button_controller:btn_ctrl|repeat_counter[4]      ; button_controller:btn_ctrl|repeat_counter[4]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.773      ;
+; 0.554 ; button_controller:btn_ctrl|repeat_counter[6]      ; button_controller:btn_ctrl|repeat_counter[6]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.773      ;
+; 0.554 ; button_controller:btn_ctrl|press_counter[6]       ; button_controller:btn_ctrl|press_counter[6]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.773      ;
+; 0.554 ; button_controller:btn_ctrl|press_counter[4]       ; button_controller:btn_ctrl|press_counter[4]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.773      ;
+; 0.554 ; button_controller:btn_ctrl|debounce_counter[4]    ; button_controller:btn_ctrl|debounce_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.773      ;
+; 0.556 ; button_controller:btn_ctrl|repeat_counter[9]      ; button_controller:btn_ctrl|repeat_counter[9]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.775      ;
+; 0.556 ; button_controller:btn_ctrl|repeat_counter[15]     ; button_controller:btn_ctrl|repeat_counter[15]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.775      ;
+; 0.556 ; button_controller:btn_ctrl|debounce_counter[9]    ; button_controller:btn_ctrl|debounce_counter[9]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.775      ;
+; 0.556 ; button_controller:btn_ctrl|debounce_counter[11]   ; button_controller:btn_ctrl|debounce_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.775      ;
+; 0.557 ; button_controller:btn_ctrl|debounce_counter[7]    ; button_controller:btn_ctrl|debounce_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.776      ;
+; 0.558 ; button_controller:btn_ctrl|repeat_counter[12]     ; button_controller:btn_ctrl|repeat_counter[12]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.777      ;
+; 0.558 ; button_controller:btn_ctrl|repeat_counter[13]     ; button_controller:btn_ctrl|repeat_counter[13]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.777      ;
+; 0.558 ; button_controller:btn_ctrl|debounce_counter[17]   ; button_controller:btn_ctrl|debounce_counter[17]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.777      ;
+; 0.559 ; button_controller:btn_ctrl|repeat_counter[18]     ; button_controller:btn_ctrl|repeat_counter[18]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; pattern_generator:pattern_gen|speed_counter[5]    ; pattern_generator:pattern_gen|speed_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; pattern_generator:pattern_gen|speed_counter[18]   ; pattern_generator:pattern_gen|speed_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_prev[0]            ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; button_controller:btn_ctrl|debounce_counter[18]   ; button_controller:btn_ctrl|debounce_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.778      ;
+; 0.560 ; button_controller:btn_ctrl|repeat_counter[8]      ; button_controller:btn_ctrl|repeat_counter[8]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|repeat_counter[10]     ; button_controller:btn_ctrl|repeat_counter[10]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|repeat_counter[14]     ; button_controller:btn_ctrl|repeat_counter[14]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|press_counter[7]       ; button_controller:btn_ctrl|press_counter[7]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|debounce_counter[23]   ; button_controller:btn_ctrl|debounce_counter[23]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|debounce_counter[8]    ; button_controller:btn_ctrl|debounce_counter[8]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|debounce_counter[10]   ; button_controller:btn_ctrl|debounce_counter[10]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; button_controller:btn_ctrl|debounce_counter[14]   ; button_controller:btn_ctrl|debounce_counter[14]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.779      ;
+; 0.561 ; button_controller:btn_ctrl|repeat_counter[16]     ; button_controller:btn_ctrl|repeat_counter[16]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|repeat_counter[19]     ; button_controller:btn_ctrl|repeat_counter[19]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|repeat_counter[21]     ; button_controller:btn_ctrl|repeat_counter[21]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; pattern_generator:pattern_gen|speed_counter[19]   ; pattern_generator:pattern_gen|speed_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|debounce_counter[6]    ; button_controller:btn_ctrl|debounce_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|debounce_counter[16]   ; button_controller:btn_ctrl|debounce_counter[16]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|debounce_counter[19]   ; button_controller:btn_ctrl|debounce_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.561 ; button_controller:btn_ctrl|debounce_counter[21]   ; button_controller:btn_ctrl|debounce_counter[21]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.780      ;
+; 0.562 ; button_controller:btn_ctrl|repeat_counter[20]     ; button_controller:btn_ctrl|repeat_counter[20]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.781      ;
+; 0.562 ; pattern_generator:pattern_gen|speed_counter[4]    ; pattern_generator:pattern_gen|speed_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.781      ;
+; 0.562 ; button_controller:btn_ctrl|debounce_counter[20]   ; button_controller:btn_ctrl|debounce_counter[20]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.781      ;
+; 0.563 ; button_controller:btn_ctrl|debounce_counter[15]   ; button_controller:btn_ctrl|debounce_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.782      ;
+; 0.564 ; pattern_generator:pattern_gen|speed_counter[7]    ; pattern_generator:pattern_gen|speed_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.783      ;
+; 0.564 ; button_controller:btn_ctrl|press_counter[8]       ; button_controller:btn_ctrl|press_counter[8]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.783      ;
+; 0.565 ; button_controller:btn_ctrl|repeat_counter[17]     ; button_controller:btn_ctrl|repeat_counter[17]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.784      ;
+; 0.565 ; button_controller:btn_ctrl|press_counter[10]      ; button_controller:btn_ctrl|press_counter[10]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.784      ;
+; 0.565 ; button_controller:btn_ctrl|press_counter[9]       ; button_controller:btn_ctrl|press_counter[9]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.784      ;
+; 0.566 ; button_controller:btn_ctrl|press_counter[11]      ; button_controller:btn_ctrl|press_counter[11]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.785      ;
+; 0.566 ; button_controller:btn_ctrl|btn_sync2[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.785      ;
+; 0.567 ; button_controller:btn_ctrl|press_counter[18]      ; button_controller:btn_ctrl|press_counter[18]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.786      ;
+; 0.567 ; button_controller:btn_ctrl|press_counter[17]      ; button_controller:btn_ctrl|press_counter[17]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.786      ;
+; 0.567 ; button_controller:btn_ctrl|press_counter[0]       ; button_controller:btn_ctrl|press_counter[0]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.786      ;
+; 0.568 ; button_controller:btn_ctrl|repeat_counter[11]     ; button_controller:btn_ctrl|repeat_counter[11]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.787      ;
+; 0.568 ; pattern_generator:pattern_gen|speed_counter[11]   ; pattern_generator:pattern_gen|speed_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.787      ;
+; 0.569 ; pattern_generator:pattern_gen|speed_counter[15]   ; pattern_generator:pattern_gen|speed_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.788      ;
+; 0.570 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; pattern_generator:pattern_gen|speed_counter[6]    ; pattern_generator:pattern_gen|speed_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; pattern_generator:pattern_gen|speed_counter[13]   ; pattern_generator:pattern_gen|speed_counter[13]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; pattern_generator:pattern_gen|speed_counter[17]   ; pattern_generator:pattern_gen|speed_counter[17]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; pattern_generator:pattern_gen|speed_counter[23]   ; pattern_generator:pattern_gen|speed_counter[23]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; button_controller:btn_ctrl|press_counter[19]      ; button_controller:btn_ctrl|press_counter[19]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; button_controller:btn_ctrl|press_counter[16]      ; button_controller:btn_ctrl|press_counter[16]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.570 ; button_controller:btn_ctrl|debounce_counter[13]   ; button_controller:btn_ctrl|debounce_counter[13]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.789      ;
+; 0.571 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.062      ; 0.790      ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+-----------------------------------------------
+; Slow 1200mV 85C Model Metastability Summary ;
+-----------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary              ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 66.8 MHz ; 66.8 MHz        ; clk_50mhz  ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++-----------+-------+----------------+
+; Clock     ; Slack ; End Point TNS  ;
++-----------+-------+----------------+
+; clk_50mhz ; 5.029 ; 0.000          ;
++-----------+-------+----------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++-----------+-------+---------------+
+; Clock     ; Slack ; End Point TNS ;
++-----------+-------+---------------+
+; clk_50mhz ; 0.312 ; 0.000         ;
++-----------+-------+---------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++-----------+-------+------------------------------+
+; Clock     ; Slack ; End Point TNS                ;
++-----------+-------+------------------------------+
+; clk_50mhz ; 9.592 ; 0.000                        ;
++-----------+-------+------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'clk_50mhz'                                                                                                    ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.029 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.828      ;
+; 5.091 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.763      ;
+; 5.091 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.763      ;
+; 5.092 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.762      ;
+; 5.138 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.716      ;
+; 5.139 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.715      ;
+; 5.140 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.143 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.862      ; 6.714      ;
+; 5.417 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.437      ;
+; 5.418 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.436      ;
+; 5.419 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.435      ;
+; 5.484 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.382      ;
+; 5.484 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.382      ;
+; 5.484 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.382      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.246      ;
+; 5.608 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.258      ;
+; 5.608 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.258      ;
+; 5.608 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.258      ;
+; 5.704 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.147      ;
+; 5.704 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.147      ;
+; 5.705 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.146      ;
+; 5.705 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.146      ;
+; 5.718 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.136      ;
+; 5.718 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.136      ;
+; 5.718 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.136      ;
+; 5.719 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.135      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.732 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.122      ;
+; 5.749 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.102      ;
+; 5.749 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.102      ;
+; 5.750 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.101      ;
+; 5.750 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.856      ; 6.101      ;
+; 5.755 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.099      ;
+; 5.755 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.099      ;
+; 5.755 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.099      ;
+; 5.756 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.098      ;
+; 5.788 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.066      ;
+; 5.789 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.065      ;
+; 5.790 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.064      ;
+; 5.795 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.059      ;
+; 5.797 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.057      ;
+; 5.821 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.033      ;
+; 5.822 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.032      ;
+; 5.823 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.031      ;
+; 5.828 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.026      ;
+; 5.830 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.859      ; 6.024      ;
+; 5.847 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.019      ;
+; 5.848 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.018      ;
+; 5.848 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.871      ; 6.018      ;
+; 5.850 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.999      ;
+; 5.851 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.998      ;
+; 5.851 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.998      ;
+; 5.852 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.997      ;
+; 5.896 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.953      ;
+; 5.897 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.854      ; 5.952      ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'clk_50mhz'                                                                                                                                              ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                         ; To Node                                           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.312 ; button_controller:btn_ctrl|repeat_active[1]       ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|long_press_detected[1] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; pattern_sel_reg[2]                                ; pattern_sel_reg[2]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; pattern_generator:pattern_gen|position[0]         ; pattern_generator:pattern_gen|position[0]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; direction                                         ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; pattern_sel_reg[1]                                ; pattern_sel_reg[1]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; pattern_sel_reg[0]                                ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; button_controller:btn_ctrl|long_press_detected[0] ; button_controller:btn_ctrl|long_press_detected[0] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; button_controller:btn_ctrl|btn_state[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.511      ;
+; 0.313 ; brightness[3]                                     ; brightness[3]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; brightness[4]                                     ; brightness[4]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; brightness[7]                                     ; brightness[7]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; brightness[5]                                     ; brightness[5]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.054      ; 0.511      ;
+; 0.339 ; button_controller:btn_ctrl|btn_sync2[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.538      ;
+; 0.340 ; button_controller:btn_ctrl|btn_sync1[0]           ; button_controller:btn_ctrl|btn_sync2[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.539      ;
+; 0.347 ; pattern_generator:pattern_gen|speed_counter[24]   ; pattern_generator:pattern_gen|speed_counter[24]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.546      ;
+; 0.347 ; button_controller:btn_ctrl|press_counter[25]      ; button_controller:btn_ctrl|press_counter[25]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.546      ;
+; 0.351 ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.056      ; 0.551      ;
+; 0.354 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.553      ;
+; 0.355 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.554      ;
+; 0.388 ; pattern_generator:pattern_gen|position[3]         ; pattern_generator:pattern_gen|position[3]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.587      ;
+; 0.465 ; button_controller:btn_ctrl|btn_sync1[1]           ; button_controller:btn_ctrl|btn_sync2[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.664      ;
+; 0.491 ; button_controller:btn_ctrl|btn_prev[0]            ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.690      ;
+; 0.494 ; button_controller:btn_ctrl|repeat_counter[1]      ; button_controller:btn_ctrl|repeat_counter[1]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.494 ; button_controller:btn_ctrl|repeat_counter[7]      ; button_controller:btn_ctrl|repeat_counter[7]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.494 ; pattern_generator:pattern_gen|speed_counter[1]    ; pattern_generator:pattern_gen|speed_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.494 ; button_controller:btn_ctrl|press_counter[3]       ; button_controller:btn_ctrl|press_counter[3]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.494 ; button_controller:btn_ctrl|debounce_counter[1]    ; button_controller:btn_ctrl|debounce_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.494 ; button_controller:btn_ctrl|btn_prev[0]            ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.693      ;
+; 0.495 ; button_controller:btn_ctrl|repeat_counter[2]      ; button_controller:btn_ctrl|repeat_counter[2]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.694      ;
+; 0.495 ; pattern_generator:pattern_gen|speed_counter[2]    ; pattern_generator:pattern_gen|speed_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.694      ;
+; 0.495 ; button_controller:btn_ctrl|press_counter[2]       ; button_controller:btn_ctrl|press_counter[2]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.694      ;
+; 0.495 ; button_controller:btn_ctrl|debounce_counter[2]    ; button_controller:btn_ctrl|debounce_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.694      ;
+; 0.496 ; button_controller:btn_ctrl|repeat_counter[5]      ; button_controller:btn_ctrl|repeat_counter[5]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.695      ;
+; 0.496 ; button_controller:btn_ctrl|press_counter[1]       ; button_controller:btn_ctrl|press_counter[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.695      ;
+; 0.496 ; button_controller:btn_ctrl|debounce_counter[5]    ; button_controller:btn_ctrl|debounce_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.695      ;
+; 0.497 ; button_controller:btn_ctrl|repeat_counter[3]      ; button_controller:btn_ctrl|repeat_counter[3]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.696      ;
+; 0.497 ; button_controller:btn_ctrl|press_counter[5]       ; button_controller:btn_ctrl|press_counter[5]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.696      ;
+; 0.497 ; button_controller:btn_ctrl|debounce_counter[3]    ; button_controller:btn_ctrl|debounce_counter[3]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.696      ;
+; 0.498 ; button_controller:btn_ctrl|press_counter[6]       ; button_controller:btn_ctrl|press_counter[6]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.697      ;
+; 0.499 ; button_controller:btn_ctrl|repeat_counter[4]      ; button_controller:btn_ctrl|repeat_counter[4]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|repeat_counter[6]      ; button_controller:btn_ctrl|repeat_counter[6]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|repeat_counter[9]      ; button_controller:btn_ctrl|repeat_counter[9]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|press_counter[4]       ; button_controller:btn_ctrl|press_counter[4]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|debounce_counter[4]    ; button_controller:btn_ctrl|debounce_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|debounce_counter[7]    ; button_controller:btn_ctrl|debounce_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.499 ; button_controller:btn_ctrl|debounce_counter[11]   ; button_controller:btn_ctrl|debounce_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.698      ;
+; 0.500 ; button_controller:btn_ctrl|repeat_counter[13]     ; button_controller:btn_ctrl|repeat_counter[13]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.699      ;
+; 0.500 ; button_controller:btn_ctrl|repeat_counter[15]     ; button_controller:btn_ctrl|repeat_counter[15]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.699      ;
+; 0.500 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_prev[0]            ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.699      ;
+; 0.500 ; button_controller:btn_ctrl|debounce_counter[9]    ; button_controller:btn_ctrl|debounce_counter[9]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.699      ;
+; 0.501 ; button_controller:btn_ctrl|debounce_counter[23]   ; button_controller:btn_ctrl|debounce_counter[23]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.700      ;
+; 0.501 ; button_controller:btn_ctrl|debounce_counter[17]   ; button_controller:btn_ctrl|debounce_counter[17]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.700      ;
+; 0.502 ; button_controller:btn_ctrl|repeat_counter[12]     ; button_controller:btn_ctrl|repeat_counter[12]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.701      ;
+; 0.502 ; button_controller:btn_ctrl|repeat_counter[18]     ; button_controller:btn_ctrl|repeat_counter[18]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.701      ;
+; 0.502 ; pattern_generator:pattern_gen|speed_counter[18]   ; pattern_generator:pattern_gen|speed_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.701      ;
+; 0.502 ; button_controller:btn_ctrl|press_counter[7]       ; button_controller:btn_ctrl|press_counter[7]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.701      ;
+; 0.503 ; button_controller:btn_ctrl|repeat_counter[10]     ; button_controller:btn_ctrl|repeat_counter[10]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|repeat_counter[14]     ; button_controller:btn_ctrl|repeat_counter[14]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|repeat_counter[19]     ; button_controller:btn_ctrl|repeat_counter[19]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|repeat_counter[21]     ; button_controller:btn_ctrl|repeat_counter[21]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; pattern_generator:pattern_gen|speed_counter[5]    ; pattern_generator:pattern_gen|speed_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|debounce_counter[8]    ; button_controller:btn_ctrl|debounce_counter[8]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|debounce_counter[14]   ; button_controller:btn_ctrl|debounce_counter[14]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|debounce_counter[18]   ; button_controller:btn_ctrl|debounce_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.503 ; button_controller:btn_ctrl|debounce_counter[21]   ; button_controller:btn_ctrl|debounce_counter[21]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.702      ;
+; 0.504 ; button_controller:btn_ctrl|repeat_counter[8]      ; button_controller:btn_ctrl|repeat_counter[8]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; button_controller:btn_ctrl|repeat_counter[16]     ; button_controller:btn_ctrl|repeat_counter[16]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; pattern_generator:pattern_gen|speed_counter[4]    ; pattern_generator:pattern_gen|speed_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; pattern_generator:pattern_gen|speed_counter[19]   ; pattern_generator:pattern_gen|speed_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; button_controller:btn_ctrl|debounce_counter[10]   ; button_controller:btn_ctrl|debounce_counter[10]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; button_controller:btn_ctrl|debounce_counter[16]   ; button_controller:btn_ctrl|debounce_counter[16]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.504 ; button_controller:btn_ctrl|debounce_counter[19]   ; button_controller:btn_ctrl|debounce_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.703      ;
+; 0.505 ; pattern_generator:pattern_gen|speed_counter[7]    ; pattern_generator:pattern_gen|speed_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.704      ;
+; 0.505 ; button_controller:btn_ctrl|debounce_counter[6]    ; button_controller:btn_ctrl|debounce_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.704      ;
+; 0.506 ; button_controller:btn_ctrl|repeat_counter[20]     ; button_controller:btn_ctrl|repeat_counter[20]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.705      ;
+; 0.506 ; button_controller:btn_ctrl|press_counter[10]      ; button_controller:btn_ctrl|press_counter[10]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.705      ;
+; 0.506 ; button_controller:btn_ctrl|debounce_counter[20]   ; button_controller:btn_ctrl|debounce_counter[20]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.705      ;
+; 0.506 ; button_controller:btn_ctrl|debounce_counter[15]   ; button_controller:btn_ctrl|debounce_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.705      ;
+; 0.507 ; button_controller:btn_ctrl|press_counter[11]      ; button_controller:btn_ctrl|press_counter[11]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.706      ;
+; 0.507 ; button_controller:btn_ctrl|press_counter[9]       ; button_controller:btn_ctrl|press_counter[9]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.706      ;
+; 0.507 ; button_controller:btn_ctrl|press_counter[8]       ; button_controller:btn_ctrl|press_counter[8]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.706      ;
+; 0.508 ; button_controller:btn_ctrl|repeat_counter[17]     ; button_controller:btn_ctrl|repeat_counter[17]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.707      ;
+; 0.508 ; button_controller:btn_ctrl|press_counter[17]      ; button_controller:btn_ctrl|press_counter[17]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.707      ;
+; 0.509 ; button_controller:btn_ctrl|press_counter[0]       ; button_controller:btn_ctrl|press_counter[0]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.708      ;
+; 0.510 ; button_controller:btn_ctrl|repeat_counter[11]     ; button_controller:btn_ctrl|repeat_counter[11]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.709      ;
+; 0.510 ; pattern_generator:pattern_gen|speed_counter[6]    ; pattern_generator:pattern_gen|speed_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.709      ;
+; 0.510 ; pattern_generator:pattern_gen|speed_counter[11]   ; pattern_generator:pattern_gen|speed_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.709      ;
+; 0.510 ; button_controller:btn_ctrl|press_counter[18]      ; button_controller:btn_ctrl|press_counter[18]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.709      ;
+; 0.510 ; button_controller:btn_ctrl|btn_sync2[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.709      ;
+; 0.511 ; pattern_generator:pattern_gen|speed_counter[15]   ; pattern_generator:pattern_gen|speed_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.710      ;
+; 0.512 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.512 ; pattern_generator:pattern_gen|speed_counter[13]   ; pattern_generator:pattern_gen|speed_counter[13]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.512 ; pattern_generator:pattern_gen|speed_counter[17]   ; pattern_generator:pattern_gen|speed_counter[17]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.512 ; pattern_generator:pattern_gen|speed_counter[23]   ; pattern_generator:pattern_gen|speed_counter[23]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.512 ; button_controller:btn_ctrl|press_counter[19]      ; button_controller:btn_ctrl|press_counter[19]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.512 ; button_controller:btn_ctrl|press_counter[16]      ; button_controller:btn_ctrl|press_counter[16]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.711      ;
+; 0.513 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.712      ;
+; 0.513 ; button_controller:btn_ctrl|repeat_counter[23]     ; button_controller:btn_ctrl|repeat_counter[23]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.055      ; 0.712      ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Slow 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++-----------+-------+----------------+
+; Clock     ; Slack ; End Point TNS  ;
++-----------+-------+----------------+
+; clk_50mhz ; 6.459 ; 0.000          ;
++-----------+-------+----------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++-----------+-------+---------------+
+; Clock     ; Slack ; End Point TNS ;
++-----------+-------+---------------+
+; clk_50mhz ; 0.186 ; 0.000         ;
++-----------+-------+---------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++-----------+-------+------------------------------+
+; Clock     ; Slack ; End Point TNS                ;
++-----------+-------+------------------------------+
+; clk_50mhz ; 9.270 ; 0.000                        ;
++-----------+-------+------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'clk_50mhz'                                                                                                    ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node ; To Node                                          ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 6.459 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.625      ;
+; 6.460 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.624      ;
+; 6.460 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.624      ;
+; 6.493 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.591      ;
+; 6.494 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.590      ;
+; 6.494 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.590      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.566 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.521      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[0]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[1]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[2]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[3]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[4]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[5]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[6]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[7]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[8]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[9]   ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[10]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.573 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[11]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.100      ; 4.514      ;
+; 6.711 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.373      ;
+; 6.712 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.372      ;
+; 6.712 ; sw[0]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.372      ;
+; 6.837 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.253      ;
+; 6.837 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.253      ;
+; 6.837 ; sw[1]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.253      ;
+; 6.877 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.213      ;
+; 6.877 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.213      ;
+; 6.877 ; sw[2]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.213      ;
+; 6.879 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.205      ;
+; 6.880 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.204      ;
+; 6.881 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.203      ;
+; 6.887 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.197      ;
+; 6.889 ; sw[1]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.195      ;
+; 6.898 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.183      ;
+; 6.898 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.183      ;
+; 6.899 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.182      ;
+; 6.899 ; sw[1]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.182      ;
+; 6.913 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[4] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.171      ;
+; 6.914 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[5] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.170      ;
+; 6.915 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[6] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.169      ;
+; 6.921 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.163      ;
+; 6.923 ; sw[2]     ; pwm_dimmer:\pwm_gen:6:pwm_inst|brightness_reg[7] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.097      ; 4.161      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.928 ; sw[2]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.157      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[20]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[12]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[13]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[14]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[15]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[16]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[17]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[18]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[19]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[22]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[21]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[23]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.935 ; sw[3]     ; pattern_generator:pattern_gen|speed_counter[24]  ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.098      ; 4.150      ;
+; 6.943 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.139      ;
+; 6.943 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.139      ;
+; 6.944 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.138      ;
+; 6.944 ; sw[1]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.138      ;
+; 6.944 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.137      ;
+; 6.944 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.137      ;
+; 6.945 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.136      ;
+; 6.945 ; sw[2]     ; pwm_dimmer:\pwm_gen:2:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.094      ; 4.136      ;
+; 6.963 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.119      ;
+; 6.963 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.119      ;
+; 6.964 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.118      ;
+; 6.964 ; sw[2]     ; pwm_dimmer:\pwm_gen:3:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.095      ; 4.118      ;
+; 7.022 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.068      ;
+; 7.022 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.068      ;
+; 7.022 ; sw[0]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.103      ; 4.068      ;
+; 7.032 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 4.048      ;
+; 7.032 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 4.048      ;
+; 7.033 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[0] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 4.047      ;
+; 7.033 ; sw[2]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[1] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 4.047      ;
+; 7.095 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[2] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 3.985      ;
+; 7.095 ; sw[1]     ; pwm_dimmer:\pwm_gen:5:pwm_inst|brightness_reg[3] ; clk_50mhz    ; clk_50mhz   ; 20.000       ; 1.093      ; 3.985      ;
++-------+-----------+--------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'clk_50mhz'                                                                                                                                              ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                         ; To Node                                           ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.186 ; button_controller:btn_ctrl|repeat_active[1]       ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|long_press_detected[1] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; button_controller:btn_ctrl|long_press_detected[0] ; button_controller:btn_ctrl|long_press_detected[0] ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.307      ;
+; 0.187 ; brightness[3]                                     ; brightness[3]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; brightness[4]                                     ; brightness[4]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; brightness[7]                                     ; brightness[7]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; brightness[5]                                     ; brightness[5]                                     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; pattern_sel_reg[2]                                ; pattern_sel_reg[2]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; pattern_generator:pattern_gen|position[0]         ; pattern_generator:pattern_gen|position[0]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; direction                                         ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; pattern_sel_reg[1]                                ; pattern_sel_reg[1]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; pattern_sel_reg[0]                                ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; button_controller:btn_ctrl|btn_state[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.307      ;
+; 0.194 ; button_controller:btn_ctrl|btn_sync2[0]           ; button_controller:btn_ctrl|btn_state[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.314      ;
+; 0.196 ; button_controller:btn_ctrl|btn_sync1[0]           ; button_controller:btn_ctrl|btn_sync2[0]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.316      ;
+; 0.205 ; pattern_generator:pattern_gen|speed_counter[24]   ; pattern_generator:pattern_gen|speed_counter[24]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.325      ;
+; 0.205 ; button_controller:btn_ctrl|press_counter[25]      ; button_controller:btn_ctrl|press_counter[25]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.325      ;
+; 0.208 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.329      ;
+; 0.208 ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; pwm_dimmer:\pwm_gen:4:pwm_inst|pwm_counter[7]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.329      ;
+; 0.214 ; button_controller:btn_ctrl|long_press_detected[1] ; button_controller:btn_ctrl|repeat_active[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.335      ;
+; 0.234 ; pattern_generator:pattern_gen|position[3]         ; pattern_generator:pattern_gen|position[3]         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.354      ;
+; 0.266 ; button_controller:btn_ctrl|btn_sync1[1]           ; button_controller:btn_ctrl|btn_sync2[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.386      ;
+; 0.279 ; button_controller:btn_ctrl|btn_prev[0]            ; direction                                         ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.399      ;
+; 0.280 ; button_controller:btn_ctrl|btn_prev[0]            ; pattern_sel_reg[0]                                ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.400      ;
+; 0.292 ; button_controller:btn_ctrl|repeat_counter[1]      ; button_controller:btn_ctrl|repeat_counter[1]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.413      ;
+; 0.292 ; button_controller:btn_ctrl|repeat_counter[7]      ; button_controller:btn_ctrl|repeat_counter[7]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.413      ;
+; 0.292 ; pattern_generator:pattern_gen|speed_counter[1]    ; pattern_generator:pattern_gen|speed_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.413      ;
+; 0.292 ; button_controller:btn_ctrl|btn_state[0]           ; button_controller:btn_ctrl|btn_prev[0]            ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.412      ;
+; 0.293 ; button_controller:btn_ctrl|repeat_counter[2]      ; button_controller:btn_ctrl|repeat_counter[2]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.414      ;
+; 0.293 ; button_controller:btn_ctrl|repeat_counter[3]      ; button_controller:btn_ctrl|repeat_counter[3]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.414      ;
+; 0.293 ; pattern_generator:pattern_gen|speed_counter[2]    ; pattern_generator:pattern_gen|speed_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.414      ;
+; 0.293 ; button_controller:btn_ctrl|press_counter[3]       ; button_controller:btn_ctrl|press_counter[3]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.413      ;
+; 0.293 ; button_controller:btn_ctrl|debounce_counter[1]    ; button_controller:btn_ctrl|debounce_counter[1]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.413      ;
+; 0.294 ; button_controller:btn_ctrl|repeat_counter[4]      ; button_controller:btn_ctrl|repeat_counter[4]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.415      ;
+; 0.294 ; button_controller:btn_ctrl|repeat_counter[5]      ; button_controller:btn_ctrl|repeat_counter[5]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.415      ;
+; 0.294 ; button_controller:btn_ctrl|press_counter[5]       ; button_controller:btn_ctrl|press_counter[5]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.414      ;
+; 0.294 ; button_controller:btn_ctrl|press_counter[2]       ; button_controller:btn_ctrl|press_counter[2]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.414      ;
+; 0.294 ; button_controller:btn_ctrl|press_counter[1]       ; button_controller:btn_ctrl|press_counter[1]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.414      ;
+; 0.294 ; button_controller:btn_ctrl|debounce_counter[2]    ; button_controller:btn_ctrl|debounce_counter[2]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.414      ;
+; 0.294 ; button_controller:btn_ctrl|debounce_counter[3]    ; button_controller:btn_ctrl|debounce_counter[3]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.414      ;
+; 0.295 ; button_controller:btn_ctrl|repeat_counter[6]      ; button_controller:btn_ctrl|repeat_counter[6]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.416      ;
+; 0.295 ; button_controller:btn_ctrl|press_counter[6]       ; button_controller:btn_ctrl|press_counter[6]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.415      ;
+; 0.295 ; button_controller:btn_ctrl|press_counter[4]       ; button_controller:btn_ctrl|press_counter[4]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.415      ;
+; 0.295 ; button_controller:btn_ctrl|debounce_counter[4]    ; button_controller:btn_ctrl|debounce_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.415      ;
+; 0.295 ; button_controller:btn_ctrl|debounce_counter[5]    ; button_controller:btn_ctrl|debounce_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.415      ;
+; 0.296 ; button_controller:btn_ctrl|repeat_counter[9]      ; button_controller:btn_ctrl|repeat_counter[9]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.417      ;
+; 0.296 ; button_controller:btn_ctrl|debounce_counter[11]   ; button_controller:btn_ctrl|debounce_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.416      ;
+; 0.297 ; pattern_generator:pattern_gen|speed_counter[5]    ; pattern_generator:pattern_gen|speed_counter[5]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.418      ;
+; 0.297 ; button_controller:btn_ctrl|debounce_counter[9]    ; button_controller:btn_ctrl|debounce_counter[9]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.417      ;
+; 0.298 ; button_controller:btn_ctrl|repeat_counter[8]      ; button_controller:btn_ctrl|repeat_counter[8]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.419      ;
+; 0.298 ; button_controller:btn_ctrl|repeat_counter[10]     ; button_controller:btn_ctrl|repeat_counter[10]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.419      ;
+; 0.298 ; button_controller:btn_ctrl|repeat_counter[12]     ; button_controller:btn_ctrl|repeat_counter[12]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; button_controller:btn_ctrl|repeat_counter[13]     ; button_controller:btn_ctrl|repeat_counter[13]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; button_controller:btn_ctrl|repeat_counter[15]     ; button_controller:btn_ctrl|repeat_counter[15]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; button_controller:btn_ctrl|debounce_counter[7]    ; button_controller:btn_ctrl|debounce_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; button_controller:btn_ctrl|debounce_counter[10]   ; button_controller:btn_ctrl|debounce_counter[10]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; button_controller:btn_ctrl|debounce_counter[17]   ; button_controller:btn_ctrl|debounce_counter[17]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.418      ;
+; 0.299 ; button_controller:btn_ctrl|repeat_counter[14]     ; button_controller:btn_ctrl|repeat_counter[14]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|repeat_counter[19]     ; button_controller:btn_ctrl|repeat_counter[19]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; pattern_generator:pattern_gen|speed_counter[4]    ; pattern_generator:pattern_gen|speed_counter[4]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.420      ;
+; 0.299 ; pattern_generator:pattern_gen|speed_counter[19]   ; pattern_generator:pattern_gen|speed_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|press_counter[7]       ; button_controller:btn_ctrl|press_counter[7]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|debounce_counter[23]   ; button_controller:btn_ctrl|debounce_counter[23]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|debounce_counter[6]    ; button_controller:btn_ctrl|debounce_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|debounce_counter[14]   ; button_controller:btn_ctrl|debounce_counter[14]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; button_controller:btn_ctrl|debounce_counter[19]   ; button_controller:btn_ctrl|debounce_counter[19]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.419      ;
+; 0.300 ; button_controller:btn_ctrl|repeat_counter[16]     ; button_controller:btn_ctrl|repeat_counter[16]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|repeat_counter[18]     ; button_controller:btn_ctrl|repeat_counter[18]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|repeat_counter[20]     ; button_controller:btn_ctrl|repeat_counter[20]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|repeat_counter[21]     ; button_controller:btn_ctrl|repeat_counter[21]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; pattern_generator:pattern_gen|speed_counter[18]   ; pattern_generator:pattern_gen|speed_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|debounce_counter[20]   ; button_controller:btn_ctrl|debounce_counter[20]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|debounce_counter[8]    ; button_controller:btn_ctrl|debounce_counter[8]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|debounce_counter[16]   ; button_controller:btn_ctrl|debounce_counter[16]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|debounce_counter[18]   ; button_controller:btn_ctrl|debounce_counter[18]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.300 ; button_controller:btn_ctrl|debounce_counter[21]   ; button_controller:btn_ctrl|debounce_counter[21]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.420      ;
+; 0.301 ; button_controller:btn_ctrl|press_counter[11]      ; button_controller:btn_ctrl|press_counter[11]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.421      ;
+; 0.301 ; button_controller:btn_ctrl|btn_sync2[1]           ; button_controller:btn_ctrl|btn_state[1]           ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.421      ;
+; 0.302 ; pattern_generator:pattern_gen|speed_counter[7]    ; pattern_generator:pattern_gen|speed_counter[7]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.423      ;
+; 0.302 ; button_controller:btn_ctrl|press_counter[10]      ; button_controller:btn_ctrl|press_counter[10]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.422      ;
+; 0.302 ; button_controller:btn_ctrl|press_counter[9]       ; button_controller:btn_ctrl|press_counter[9]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.422      ;
+; 0.302 ; button_controller:btn_ctrl|debounce_counter[15]   ; button_controller:btn_ctrl|debounce_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.422      ;
+; 0.303 ; button_controller:btn_ctrl|repeat_counter[11]     ; button_controller:btn_ctrl|repeat_counter[11]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.424      ;
+; 0.303 ; button_controller:btn_ctrl|repeat_counter[17]     ; button_controller:btn_ctrl|repeat_counter[17]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.423      ;
+; 0.303 ; pattern_generator:pattern_gen|speed_counter[6]    ; pattern_generator:pattern_gen|speed_counter[6]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.424      ;
+; 0.303 ; pattern_generator:pattern_gen|speed_counter[11]   ; pattern_generator:pattern_gen|speed_counter[11]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.424      ;
+; 0.303 ; button_controller:btn_ctrl|press_counter[0]       ; button_controller:btn_ctrl|press_counter[0]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.423      ;
+; 0.304 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[5]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.425      ;
+; 0.304 ; pattern_generator:pattern_gen|speed_counter[3]    ; pattern_generator:pattern_gen|speed_counter[3]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.425      ;
+; 0.304 ; button_controller:btn_ctrl|press_counter[18]      ; button_controller:btn_ctrl|press_counter[18]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.424      ;
+; 0.304 ; button_controller:btn_ctrl|press_counter[17]      ; button_controller:btn_ctrl|press_counter[17]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.424      ;
+; 0.304 ; button_controller:btn_ctrl|press_counter[8]       ; button_controller:btn_ctrl|press_counter[8]       ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.424      ;
+; 0.305 ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; pwm_dimmer:\pwm_gen:7:pwm_inst|pwm_counter[4]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.426      ;
+; 0.305 ; button_controller:btn_ctrl|repeat_counter[23]     ; button_controller:btn_ctrl|repeat_counter[23]     ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.425      ;
+; 0.305 ; button_controller:btn_ctrl|repeat_counter[0]      ; button_controller:btn_ctrl|repeat_counter[0]      ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.426      ;
+; 0.305 ; pattern_generator:pattern_gen|speed_counter[0]    ; pattern_generator:pattern_gen|speed_counter[0]    ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.426      ;
+; 0.305 ; pattern_generator:pattern_gen|speed_counter[10]   ; pattern_generator:pattern_gen|speed_counter[10]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.037      ; 0.426      ;
+; 0.305 ; pattern_generator:pattern_gen|speed_counter[13]   ; pattern_generator:pattern_gen|speed_counter[13]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.425      ;
+; 0.305 ; pattern_generator:pattern_gen|speed_counter[15]   ; pattern_generator:pattern_gen|speed_counter[15]   ; clk_50mhz    ; clk_50mhz   ; 0.000        ; 0.036      ; 0.425      ;
++-------+---------------------------------------------------+---------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Fast 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 4.586 ; 0.186 ; N/A      ; N/A     ; 9.270               ;
+;  clk_50mhz       ; 4.586 ; 0.186 ; N/A      ; N/A     ; 9.270               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk_50mhz       ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; led[0]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[1]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[2]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[3]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[4]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[5]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[6]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; led[7]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; clk_50mhz               ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; sw[1]                   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; sw[0]                   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; sw[2]                   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; sw[3]                   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; key[1]                  ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; key[0]                  ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_DATA0~          ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; led[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; led[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; led[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; led[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; led[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.14 V              ; -0.074 V            ; 0.343 V                              ; 0.194 V                              ; 7.35e-10 s                  ; 6.36e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.14 V             ; -0.074 V           ; 0.343 V                             ; 0.194 V                             ; 7.35e-10 s                 ; 6.36e-10 s                 ; No                        ; No                        ;
+; led[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.09 V              ; -0.0119 V           ; 0.277 V                              ; 0.297 V                              ; 4.54e-09 s                  ; 3.32e-09 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.09 V             ; -0.0119 V          ; 0.277 V                             ; 0.297 V                             ; 4.54e-09 s                 ; 3.32e-09 s                 ; No                        ; No                        ;
+; led[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.16 V              ; -0.11 V             ; 0.302 V                              ; 0.22 V                               ; 4.82e-10 s                  ; 4.27e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.16 V             ; -0.11 V            ; 0.302 V                             ; 0.22 V                              ; 4.82e-10 s                 ; 4.27e-10 s                 ; Yes                       ; No                        ;
+; led[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.09 V              ; -0.0119 V           ; 0.277 V                              ; 0.297 V                              ; 4.54e-09 s                  ; 3.32e-09 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.09 V             ; -0.0119 V          ; 0.277 V                             ; 0.297 V                             ; 4.54e-09 s                 ; 3.32e-09 s                 ; No                        ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 8.05e-09 V                   ; 3.21 V              ; -0.181 V            ; 0.16 V                               ; 0.253 V                              ; 2.77e-10 s                  ; 2.32e-10 s                  ; No                         ; Yes                        ; 3.08 V                      ; 8.05e-09 V                  ; 3.21 V             ; -0.181 V           ; 0.16 V                              ; 0.253 V                             ; 2.77e-10 s                 ; 2.32e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.61e-09 V                   ; 2.38 V              ; -0.00274 V          ; 0.141 V                              ; 0.006 V                              ; 4.7e-10 s                   ; 6.02e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.61e-09 V                  ; 2.38 V             ; -0.00274 V         ; 0.141 V                             ; 0.006 V                             ; 4.7e-10 s                  ; 6.02e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; led[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; led[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; led[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; led[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; led[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.12 V              ; -0.0547 V           ; 0.276 V                              ; 0.181 V                              ; 9.17e-10 s                  ; 8.31e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.12 V             ; -0.0547 V          ; 0.276 V                             ; 0.181 V                             ; 9.17e-10 s                 ; 8.31e-10 s                 ; Yes                       ; No                        ;
+; led[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.08 V              ; -0.00666 V          ; 0.298 V                              ; 0.277 V                              ; 5.29e-09 s                  ; 4.2e-09 s                   ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.08 V             ; -0.00666 V         ; 0.298 V                             ; 0.277 V                             ; 5.29e-09 s                 ; 4.2e-09 s                  ; Yes                       ; No                        ;
+; led[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.13 V              ; -0.0781 V           ; 0.202 V                              ; 0.359 V                              ; 6.54e-10 s                  ; 5e-10 s                     ; No                         ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.13 V             ; -0.0781 V          ; 0.202 V                             ; 0.359 V                             ; 6.54e-10 s                 ; 5e-10 s                    ; No                        ; No                        ;
+; led[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.08 V              ; -0.00666 V          ; 0.298 V                              ; 0.277 V                              ; 5.29e-09 s                  ; 4.2e-09 s                   ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.08 V             ; -0.00666 V         ; 0.298 V                             ; 0.277 V                             ; 5.29e-09 s                 ; 4.2e-09 s                  ; Yes                       ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.02e-06 V                   ; 3.14 V              ; -0.123 V            ; 0.134 V                              ; 0.323 V                              ; 3.02e-10 s                  ; 2.85e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 1.02e-06 V                  ; 3.14 V             ; -0.123 V           ; 0.134 V                             ; 0.323 V                             ; 3.02e-10 s                 ; 2.85e-10 s                 ; Yes                       ; No                        ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 9.45e-07 V                   ; 2.35 V              ; -0.00643 V          ; 0.081 V                              ; 0.031 V                              ; 5.31e-10 s                  ; 7.59e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 9.45e-07 V                  ; 2.35 V             ; -0.00643 V         ; 0.081 V                             ; 0.031 V                             ; 5.31e-10 s                 ; 7.59e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; led[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; led[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; led[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; led[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; led[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.57 V              ; -0.0855 V           ; 0.315 V                              ; 0.175 V                              ; 6.79e-10 s                  ; 6.15e-10 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.57 V             ; -0.0855 V          ; 0.315 V                             ; 0.175 V                             ; 6.79e-10 s                 ; 6.15e-10 s                 ; No                        ; No                        ;
+; led[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.48 V              ; -0.0162 V           ; 0.354 V                              ; 0.317 V                              ; 3.88e-09 s                  ; 3.06e-09 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.48 V             ; -0.0162 V          ; 0.354 V                             ; 0.317 V                             ; 3.88e-09 s                 ; 3.06e-09 s                 ; No                        ; No                        ;
+; led[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.6 V               ; -0.127 V            ; 0.302 V                              ; 0.21 V                               ; 4.55e-10 s                  ; 4.11e-10 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.6 V              ; -0.127 V           ; 0.302 V                             ; 0.21 V                              ; 4.55e-10 s                 ; 4.11e-10 s                 ; No                        ; No                        ;
+; led[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.48 V              ; -0.0162 V           ; 0.354 V                              ; 0.317 V                              ; 3.88e-09 s                  ; 3.06e-09 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.48 V             ; -0.0162 V          ; 0.354 V                             ; 0.317 V                             ; 3.88e-09 s                 ; 3.06e-09 s                 ; No                        ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 6.54e-08 V                   ; 3.66 V              ; -0.26 V             ; 0.41 V                               ; 0.32 V                               ; 1.57e-10 s                  ; 2.15e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 6.54e-08 V                  ; 3.66 V             ; -0.26 V            ; 0.41 V                              ; 0.32 V                              ; 1.57e-10 s                 ; 2.15e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.54e-08 V                   ; 2.7 V               ; -0.00943 V          ; 0.276 V                              ; 0.035 V                              ; 3.19e-10 s                  ; 4.99e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.54e-08 V                  ; 2.7 V              ; -0.00943 V         ; 0.276 V                             ; 0.035 V                             ; 3.19e-10 s                 ; 4.99e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------+
+; Setup Transfers                                                    ;
++------------+-----------+----------+----------+----------+----------+
+; From Clock ; To Clock  ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+-----------+----------+----------+----------+----------+
+; clk_50mhz  ; clk_50mhz ; 12367    ; 0        ; 0        ; 0        ;
++------------+-----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++--------------------------------------------------------------------+
+; Hold Transfers                                                     ;
++------------+-----------+----------+----------+----------+----------+
+; From Clock ; To Clock  ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+-----------+----------+----------+----------+----------+
+; clk_50mhz  ; clk_50mhz ; 12367    ; 0        ; 0        ; 0        ;
++------------+-----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++--------------------------------------------+
+; Clock Status Summary                       ;
++-----------+-----------+------+-------------+
+; Target    ; Clock     ; Type ; Status      ;
++-----------+-----------+------+-------------+
+; clk_50mhz ; clk_50mhz ; Base ; Constrained ;
++-----------+-----------+------+-------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Wed Mar 25 16:19:38 2026
+Info: Command: quartus_sta led_controller -c led_controller
+Info: qsta_default_script.tcl version: #1
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (332104): Reading SDC File: 'led_controller.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info (332146): Worst-case setup slack is 4.586
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     4.586               0.000 clk_50mhz 
+Info (332146): Worst-case hold slack is 0.358
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.358               0.000 clk_50mhz 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.591
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.591               0.000 clk_50mhz 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 5.029
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     5.029               0.000 clk_50mhz 
+Info (332146): Worst-case hold slack is 0.312
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.312               0.000 clk_50mhz 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.592
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.592               0.000 clk_50mhz 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 6.459
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     6.459               0.000 clk_50mhz 
+Info (332146): Worst-case hold slack is 0.186
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.186               0.000 clk_50mhz 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.270
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.270               0.000 clk_50mhz 
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4880 megabytes
+    Info: Processing ended: Wed Mar 25 16:19:39 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:02
+
+

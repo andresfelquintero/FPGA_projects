@@ -1,0 +1,10 @@
+#============================================================
+# Quartus Project File for DE0-nano LED Controller
+# Multi-Mode LED Pattern Controller with PWM Dimming
+#============================================================
+
+QUARTUS_VERSION = "22.1"
+DATE = "12:00:00 March 26, 2026"
+
+# Revisions
+PROJECT_REVISION = "led_controller"

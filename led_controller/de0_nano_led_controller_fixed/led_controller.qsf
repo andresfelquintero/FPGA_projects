@@ -1,0 +1,110 @@
+#============================================================
+# Quartus Settings File for DE0-nano LED Controller
+# Multi-Mode LED Pattern Controller with PWM Dimming
+# Target: Cyclone IV E - EP4CE22F17C6
+#============================================================
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name TOP_LEVEL_ENTITY led_controller_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 22.1.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "12:00:00 MARCH 26,2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+set_global_assignment -name VHDL_SHOW_LMF_MAPPING_MESSAGES OFF
+set_global_assignment -name SMART_RECOMPILE ON
+set_global_assignment -name FLOW_ENABLE_POWER_ANALYZER ON
+set_global_assignment -name POWER_DEFAULT_INPUT_IO_TOGGLE_RATE "12.5 %"
+
+#============================================================
+# SOURCE FILES - All files in project directory
+#============================================================
+
+#============================================================
+# TIMING CONSTRAINTS
+#============================================================
+
+#============================================================
+# PIN ASSIGNMENTS - DE0-nano Board
+#============================================================
+
+#------------------------------------------------------------
+# Clock (50 MHz)
+#------------------------------------------------------------
+set_location_assignment PIN_R8 -to clk_50mhz
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk_50mhz
+
+#------------------------------------------------------------
+# Buttons (KEY0, KEY1) - Active Low
+#------------------------------------------------------------
+set_location_assignment PIN_J15 -to key[0]
+set_location_assignment PIN_E1 -to key[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key[1]
+
+#------------------------------------------------------------
+# DIP Switches (SW0-SW3) - Active High
+#------------------------------------------------------------
+set_location_assignment PIN_M1 -to sw[0]
+set_location_assignment PIN_T8 -to sw[1]
+set_location_assignment PIN_B9 -to sw[2]
+set_location_assignment PIN_M15 -to sw[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sw[3]
+
+#------------------------------------------------------------
+# LEDs (LED0-LED7) - Active High (Green LEDs)
+#------------------------------------------------------------
+set_location_assignment PIN_A15 -to led[0]
+set_location_assignment PIN_A13 -to led[1]
+set_location_assignment PIN_B13 -to led[2]
+set_location_assignment PIN_A11 -to led[3]
+set_location_assignment PIN_D1 -to led[4]
+set_location_assignment PIN_F3 -to led[5]
+set_location_assignment PIN_B1 -to led[6]
+set_location_assignment PIN_L3 -to led[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[7]
+
+#------------------------------------------------------------
+# Configuration Scheme
+#------------------------------------------------------------
+set_global_assignment -name CYCLONEIII_CONFIGURATION_SCHEME "ACTIVE SERIAL"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CYCLONEIII_CONFIGURATION_DEVICE EPCS64
+
+#============================================================
+# COMPILER SETTINGS
+#============================================================
+set_global_assignment -name OPTIMIZATION_MODE BALANCED
+set_global_assignment -name FITTER_EFFORT "AUTO FIT"
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING ON
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name TIMING_ANALYZER_MULTICORNER_ANALYSIS ON
+set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+set_global_assignment -name SOURCE_FILE led_controller.qsf
+set_global_assignment -name VHDL_FILE pwm_dimmer.vhd
+set_global_assignment -name VHDL_FILE pattern_generator.vhd
+set_global_assignment -name VHDL_FILE button_controller.vhd
+set_global_assignment -name VHDL_FILE led_controller_top.vhd
+set_global_assignment -name SDC_FILE led_controller.sdc
+
+
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to led[*]
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

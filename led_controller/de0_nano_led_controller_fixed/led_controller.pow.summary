@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Wed Mar 25 16:19:37 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : led_controller
+Top-level Entity Name : led_controller_top
+Family : Cyclone IV E
+Device : EP4CE22F17C6
+Power Models : Final
+Total Thermal Power Dissipation : 110.63 mW
+Core Dynamic Thermal Power Dissipation : 3.22 mW
+Core Static Thermal Power Dissipation : 77.46 mW
+I/O Thermal Power Dissipation : 29.94 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
